@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/:page(about|work|events|awards|writing|achievements|speaking|projects)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:section(work|writing)/:slug",
+      "destination": "/index.html"
+    }
+  ]
+}
