@@ -2,7 +2,7 @@
  * Single source of truth for anything that ends up in a <head> tag, a sitemap,
  * or a piece of structured data. Change the domain here and everywhere follows.
  */
-export const SITE_URL = "https://kienserapio.com";
+export const SITE_URL = "https://www.kienserapio.com";
 
 export const SITE_NAME = "Kien Serapio";
 

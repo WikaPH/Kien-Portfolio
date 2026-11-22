@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://kienserapio.com";
+const SITE = "https://www.kienserapio.com";
 const today = new Date().toISOString().slice(0, 10);
 
 const projectsSrc = readFileSync(join(root, "src/data/projects.ts"), "utf8");
