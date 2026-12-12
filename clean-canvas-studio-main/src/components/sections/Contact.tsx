@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { HandshakeIcon } from "@phosphor-icons/react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, SplitWords } from "@/components/fx/Reveal";
 import { Cta } from "@/components/kit/Cta";
@@ -37,9 +38,11 @@ const Contact = () => {
         />
 
         <Reveal className="mt-12 flex flex-wrap items-center gap-3" delay={0.15}>
-          <Cta to="/work-with-me">Work with me</Cta>
+          <Cta to="/work-with-me">
+            <HandshakeIcon size={18} aria-hidden /> Work With Me
+          </Cta>
           <Cta onClick={openCv} variant="secondary">
-            View resume
+            View Resume
           </Cta>
         </Reveal>
 

@@ -127,10 +127,10 @@ const InquiryForm = ({ need: initial }: { need?: string | null }) => {
           data-sfx="press"
           className="no-scale inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-white outline-none transition-transform duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-2 active:scale-[0.97]"
         >
-          <PaperPlaneTiltIcon size={17} aria-hidden /> Open in my email
+          <PaperPlaneTiltIcon size={17} aria-hidden /> Open In My Email
         </button>
         <Cta onClick={copy} variant="secondary">
-          Copy message
+          Copy Message
         </Cta>
       </div>
       <p role="status" className="flex min-h-5 items-center gap-2 text-sm text-ink/65">

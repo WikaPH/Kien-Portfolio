@@ -61,7 +61,7 @@ const Copy = ({ p, i }: { p: Project; i: number }) => (
     <Stats p={p} />
     <div>
       <Cta to={`/work/${p.slug}`} variant="secondary">
-        Read the story
+        Read The Story
       </Cta>
     </div>
   </div>
@@ -411,7 +411,7 @@ const Work = () => (
     <Bento />
 
     <div className="mt-14 flex justify-center px-4">
-      <Cta to="/work">See all work</Cta>
+      <Cta to="/work">See All Work</Cta>
     </div>
   </section>
 );

@@ -68,7 +68,7 @@ const Wika = () => (
           <Reveal delay={0.4} className="mt-10 flex flex-wrap items-center gap-3">
             <Cta href={WIKA.url}>Visit wikaph.com</Cta>
             <Cta href={WIKA.release} variant="secondary">
-              October report
+              October Report
             </Cta>
           </Reveal>
         </div>

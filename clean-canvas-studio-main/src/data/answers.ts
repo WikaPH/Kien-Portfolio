@@ -45,8 +45,8 @@ export const answers: Answer[] = [
         p: "I founded Wika PH, an AI-powered language app on the App Store and Google Play. I also built Dialecto, a tutor that answers in six Philippine languages without internet. I design the system, write the code and test the answers myself.",
       },
     ],
-    proof: { label: "See how Dialecto works", to: "/work/dialecto" },
-    cta: { label: "Work with me", to: "/work-with-me" },
+    proof: { label: "See How Dialecto Works", to: "/work/dialecto" },
+    cta: { label: "Work With Me", to: "/work-with-me" },
   },
   {
     path: "/ai-chatbot-for-business",
@@ -75,8 +75,8 @@ export const answers: Answer[] = [
         p: "If customers ask the same five questions, a clear page that answers them is cheaper and never makes anything up. Build the chatbot when the questions really vary.",
       },
     ],
-    proof: { label: "See my AI work", to: "/work?c=AI%20systems" },
-    cta: { label: "Ask for a quote", to: "/work-with-me" },
+    proof: { label: "See My AI Work", to: "/work?c=AI%20systems" },
+    cta: { label: "Ask For A Quote", to: "/work-with-me" },
   },
   {
     path: "/mvp-development-philippines",
@@ -104,8 +104,8 @@ export const answers: Answer[] = [
         list: ["Pick one kind of user", "Pick one problem", "Use proven parts for logins and payments", "Put it in someone’s hands before it feels ready"],
       },
     ],
-    proof: { label: "Read the Wika PH story", to: "/work/wika-ph" },
-    cta: { label: "Plan your MVP", to: "/work-with-me" },
+    proof: { label: "Read The Wika PH Story", to: "/work/wika-ph" },
+    cta: { label: "Plan Your MVP", to: "/work-with-me" },
   },
   {
     path: "/offline-ai",
@@ -129,7 +129,7 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "See Dialecto", to: "/work/dialecto" },
-    cta: { label: "Talk about an offline project", to: "/work-with-me" },
+    cta: { label: "Talk About An Offline Project", to: "/work-with-me" },
   },
   {
     path: "/ai-workshops-philippines",
@@ -164,8 +164,8 @@ export const answers: Answer[] = [
         p: "The date, the place, how many people, what they already know, and what you want them to do differently afterward.",
       },
     ],
-    proof: { label: "See past events", to: "/events" },
-    cta: { label: "Invite me to speak", to: "/work-with-me?need=talk" },
+    proof: { label: "See Past Events", to: "/events" },
+    cta: { label: "Invite Me To Speak", to: "/work-with-me?need=talk" },
   },
 ];
 

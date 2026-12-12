@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRightIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, HandshakeIcon } from "@phosphor-icons/react";
 import Seo from "@/components/Seo";
 import { Reveal, SplitWords } from "@/components/fx/Reveal";
 import Crumbs from "@/components/kit/Crumbs";
@@ -27,7 +27,9 @@ const Answer = () => {
         {a.short}
       </Reveal>
       <Reveal delay={0.16} className="mt-8 flex flex-wrap gap-3">
-        <Cta to={a.cta.to}>{a.cta.label}</Cta>
+        <Cta to={a.cta.to}>
+          {a.cta.label === "Work With Me" && <HandshakeIcon size={18} aria-hidden />} {a.cta.label}
+        </Cta>
         <Cta to={a.proof.to} variant="secondary">
           {a.proof.label}
         </Cta>

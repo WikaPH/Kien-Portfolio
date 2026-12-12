@@ -276,9 +276,9 @@ const Awards = () => (
       </section>
 
       <motion.div className="mt-24 flex flex-wrap gap-3">
-        <Cta to="/events">See where I’ve spoken</Cta>
+        <Cta to="/events">See Where I’ve Spoken</Cta>
         <Cta to="/work" variant="secondary">
-          The work behind them
+          The Work Behind Them
         </Cta>
       </motion.div>
     </div>

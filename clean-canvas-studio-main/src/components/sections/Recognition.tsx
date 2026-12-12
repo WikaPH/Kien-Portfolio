@@ -143,7 +143,7 @@ const Recognition = () => (
     </div>
     <Reveal className="mt-12 flex justify-center sm:justify-start">
       <Cta to="/awards" variant="secondary">
-        All awards
+        All Awards
       </Cta>
     </Reveal>
   </section>

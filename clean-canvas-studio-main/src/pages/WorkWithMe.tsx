@@ -37,14 +37,14 @@ const WorkWithMe = () => {
         lede="I’m the Founder and CEO of Wika PH and an AI engineer in the Philippines. I build AI products and custom software for businesses."
       />
       <Reveal delay={0.2} className="mt-8 flex flex-wrap gap-3">
-        <Cta onClick={() => scrollToId("start", -80)}>Start a project</Cta>
+        <Cta onClick={() => scrollToId("start", -80)}>Start A Project</Cta>
         {BOOKING_URL ? (
           <Cta href={BOOKING_URL} variant="secondary">
-            Book a call
+            Book A Call
           </Cta>
         ) : (
           <Cta to="/work" variant="secondary">
-            See my work
+            See My Work
           </Cta>
         )}
       </Reveal>

@@ -152,9 +152,9 @@ const Stage = () => {
           lede="Universities, developer communities and launch nights across Luzon."
           action={
             <div className="flex flex-wrap gap-3">
-              <Cta href={SPEAK_MAILTO}>Invite me to speak</Cta>
+              <Cta href={SPEAK_MAILTO}>Invite Me To Speak</Cta>
               <Cta to="/events" variant="secondary">
-                All events
+                All Events
               </Cta>
             </div>
           }

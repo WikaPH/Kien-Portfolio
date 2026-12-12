@@ -17,7 +17,7 @@ const Writing = () => {
           lede="On AI, craft, and what shipping real products teaches you."
           action={
             <Cta to="/writing" variant="secondary">
-              All writing
+              All Writing
             </Cta>
           }
         />
