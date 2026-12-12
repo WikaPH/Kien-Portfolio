@@ -22,15 +22,22 @@ const articles = readdirSync(writingDir)
     return { slug: f.replace(/\.mdx$/, ""), date: get("date") ?? today, title: get("title"), cover: get("cover") };
   });
 
+const answersSrc = readFileSync(join(root, "src/data/answers.ts"), "utf8");
+const answers = [...answersSrc.matchAll(/^\s+path: "([^"]+)"/gm)].map((m) => m[1]);
+
 const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const urls = [
-  { loc: "/", priority: "1.0", image: ["/og-image.jpg", "Kien Serapio — Founder of Wika PH, AI Engineer & Software Developer"] },
+  { loc: "/", priority: "1.0", image: ["/og-image.jpg", "Kien Serapio, Founder of Wika PH and AI engineer"] },
   { loc: "/about", priority: "0.9" },
   { loc: "/work", priority: "0.9" },
   { loc: "/events", priority: "0.8" },
   { loc: "/awards", priority: "0.8" },
   { loc: "/writing", priority: "0.8" },
+  { loc: "/work-with-me", priority: "0.9" },
+  { loc: "/faq", priority: "0.7" },
+  { loc: "/press-kit", priority: "0.6" },
+  ...answers.map((loc) => ({ loc, priority: "0.7" })),
   ...projects.map((p) => ({ loc: `/work/${p.slug}`, priority: "0.7" })),
   ...articles.map((a) => ({ loc: `/writing/${a.slug}`, priority: "0.6", lastmod: a.date, image: a.cover ? [a.cover, a.title] : undefined })),
 ];

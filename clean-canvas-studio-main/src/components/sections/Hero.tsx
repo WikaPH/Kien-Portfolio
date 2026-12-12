@@ -1,5 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Fragment, useRef } from "react";
+import Cta from "@/components/kit/Cta";
+import FeaturedBy from "@/components/sections/FeaturedBy";
 import { NAME, ROLES } from "@/data/profile";
 
 /** ms → inline animation-delay */
@@ -38,7 +40,7 @@ const RolesRun = ({ hidden = false }: { hidden?: boolean }) => (
 
 /**
  * Hero. Load sequence (no preloader): greeting → letters rise → portrait lifts
- * out of a blur → roles slide in the opposite direction → footer + island.
+ * out of a blur → roles slide in the opposite direction → press strip, buttons + island.
  * On scroll the name and roles drift apart and the portrait sinks slower than
  * the page, for depth.
  */
@@ -54,7 +56,7 @@ const Hero = () => {
 
   return (
     <section id="home" ref={ref} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden text-ink">
-      <h1 className="sr-only">Kien Serapio: Founder of Wika PH, AI Engineer and Software Developer</h1>
+      <h1 className="sr-only">Kien Serapio: Founder of Wika PH, AI engineer and software developer in the Philippines</h1>
 
       {/* Greeting + name + roles, all behind the portrait */}
       <div className="absolute inset-x-0 top-[13svh] z-10 sm:top-[12svh]">
@@ -106,26 +108,26 @@ const Hero = () => {
         />
       </motion.div>
 
-      {/* Footer */}
-      <motion.div
-        style={{ opacity: fade }}
-        className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-24 font-hn text-xs leading-relaxed text-ink/70 sm:px-10 sm:pb-9 sm:text-sm"
-      >
-        <div className="anim-fade-up" style={at(1250)}>
-          <div className="text-ink">Founder &amp; CEO, Wika PH</div>
-          <div>AI Engineer &amp; Software Developer</div>
-          <div>Quezon City, Philippines</div>
-        </div>
-        <div className="anim-fade-up hidden text-right sm:block" style={at(1380)}>
-          <div className="text-ink">PH100 2026</div>
-          <div>Brightest Minds Under 30</div>
-          <div className="mt-2 inline-flex items-center gap-2 text-ink/50">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ink/70" />
-            </span>
-            Scroll
+      {/* Who I am and the two ways in, beside the portrait on wide screens; then the press strip, just above the dock */}
+      <motion.div style={{ opacity: fade }} className="absolute inset-x-0 bottom-0 z-30 px-4 pb-24 font-hn sm:px-10 sm:pb-28">
+        <div className="flex flex-col gap-5 lg:items-start">
+          {/* Hidden on small screens, where it would sit on the portrait; the roles line above says the same. */}
+          <div className="anim-fade-up hidden text-sm leading-relaxed text-ink/70 lg:block" style={at(1150)}>
+            <div className="font-medium text-ink">Founder &amp; CEO, Wika PH</div>
+            <div>AI engineer and software developer</div>
+            <div>Quezon City, Philippines</div>
           </div>
+          <div className="anim-fade-up flex gap-2 sm:justify-center lg:flex-col lg:items-start xl:flex-row" style={at(1250)}>
+            <Cta to="/work-with-me" className="flex-1 sm:flex-none">
+              Work with me
+            </Cta>
+            <Cta to="/events#invite" variant="secondary" className="flex-1 sm:flex-none">
+              Invite me to speak
+            </Cta>
+          </div>
+        </div>
+        <div className="anim-fade-up mx-auto mt-4 max-w-5xl sm:mt-6" style={at(1380)}>
+          <FeaturedBy />
         </div>
       </motion.div>
     </section>

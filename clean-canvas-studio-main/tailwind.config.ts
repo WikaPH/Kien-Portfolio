@@ -24,8 +24,8 @@ export default {
         transform: "transform, scale",
       },
       fontFamily: {
-        hn: ['"Helvetica Neue ME"', "Helvetica", "Arial", "sans-serif"],
-        sans: ['"Helvetica Neue ME"', "Helvetica", "Arial", "sans-serif"],
+        hn: ['"Helvetica Neue"', '"Inter Variable"', "Helvetica", "Arial", "sans-serif"],
+        sans: ['"Helvetica Neue"', '"Inter Variable"', "Helvetica", "Arial", "sans-serif"],
       },
       colors: {
         // Apple graphite, not black

@@ -56,12 +56,12 @@ export const projects: Project[] = [
     solution:
       "Wika PH teaches Tagalog, Cebuano, Ilocano, Hiligaynon and Asi through short lessons, quizzes, daily streaks and leagues, designed around Filipino culture instead of a generic template. Dialecto, its voice AI tutor, lets learners practise real conversations out loud. Five languages today, expanding to ten.",
     who:
-      "Learners across Luzon, Metro Manila, the Visayas and Mindanao, and the Filipino diaspora: 39% of learners are outside the Philippines, and 31% study to connect with family.",
+      "Learners across Luzon, Metro Manila, the Visayas and Mindanao, and the Filipino diaspora: half of new learners live outside the Philippines, and 36% study to connect with family.",
     impact: [
-      { value: 4790, label: "App Store downloads, first month" },
-      { value: 2038, label: "new learners in September" },
-      { value: 14356, label: "lessons completed" },
-      { value: 93.5, suffix: "%", label: "average quiz accuracy", decimals: 1 },
+      { value: 6710, label: "downloads, App Store and Google Play" },
+      { value: 3900, suffix: "+", label: "learners" },
+      { value: 41500, suffix: "+", label: "lessons completed" },
+      { value: 93.5, suffix: "%", label: "quiz accuracy in the best month", decimals: 1 },
     ],
     features: [
       "Seven-stage lessons, quizzes, XP, hearts and a shop",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     ],
     ai: "Dialecto pairs speech-to-text with Cartesia’s real-time voices so learners can hold a spoken conversation in a regional language and get corrected as they go.",
     stack: ["React Native", "Expo", "TypeScript", "Supabase", "Cartesia", "Groq", "Zustand", "TanStack Query"],
-    pull: "4,790 downloads and 2,038 new learners in its first month. 39% of them are outside the Philippines.",
+    pull: "6,710 downloads and more than 3,900 learners since September 2026. Half of new learners live outside the Philippines.",
   },
   {
     slug: "dialecto",

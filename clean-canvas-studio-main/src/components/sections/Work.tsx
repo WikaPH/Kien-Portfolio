@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { easeInOut, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, Briefcase, Rocket, Sparkles, WifiOff } from "lucide-react";
 import SectionHead from "@/components/kit/SectionHead";
 import Cta from "@/components/kit/Cta";
@@ -12,8 +12,6 @@ import { CountUp } from "@/components/fx/CountUp";
 import { WobbleCard } from "@/components/ui/wobble-card";
 import { getLenis } from "@/lib/lenis";
 import { flagships, mediaFor, projects, type Category, type Project } from "@/data/projects";
-
-const EASE = [0.23, 1, 0.32, 1] as const;
 
 /** Cover (or first image / Dialecto's demo video) for a project's mockup. */
 const shotFor = (p: Project) => {
@@ -27,7 +25,7 @@ const Stats = ({ p, ticks = false }: { p: Project; ticks?: boolean }) =>
       {p.impact.slice(0, 3).map((s) => (
         <div key={s.label}>
           <dt className="sr-only">{s.label}</dt>
-          <dd className="font-hn text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+          <dd className="font-hn text-3xl font-medium tracking-[-0.03em] text-ink md:text-2xl lg:text-4xl">
             <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} ticks={ticks} />
           </dd>
           <dd className="mt-1 text-[13px] leading-snug text-ink/55">{s.label}</dd>
@@ -48,95 +46,89 @@ const Mockup = ({ p, className }: { p: Project; className?: string }) => {
   return <Device kind={p.device} src={src} videoSrc={video} url={p.urlLabel} className={className} />;
 };
 
-// ------------------------------------------------- Desktop: sticky story
+const Copy = ({ p, i }: { p: Project; i: number }) => (
+  <div className="flex flex-col gap-4 md:gap-6">
+    <div className="flex items-baseline gap-3">
+      <span className="font-hn text-sm tabular-nums text-ink/55">0{i + 1}</span>
+      <Meta p={p} />
+    </div>
+    <div className="flex items-center gap-3 md:gap-4">
+      <ProjectLogo slug={p.slug} name={p.name} className="h-11 w-11 shadow-[0_10px_24px_-12px_rgba(29,29,31,0.35)] md:h-14 md:w-14" />
+      <h3 className="font-hn text-4xl font-medium tracking-[-0.04em] text-ink md:text-5xl lg:text-6xl">{p.name}</h3>
+    </div>
+    <p className="max-w-md text-base leading-relaxed text-ink/60 md:text-lg">{p.tagline}</p>
+    {p.pull && <p className="max-w-md text-[15px] leading-relaxed text-ink">{p.pull}</p>}
+    <Stats p={p} />
+    <div>
+      <Cta to={`/work/${p.slug}`} variant="secondary">
+        Read the story
+      </Cta>
+    </div>
+  </div>
+);
+
+// ------------------------------------------- Desktop: scroll down, slide across
+
+const N = flagships.length;
+/** Each project rests for a stretch of the scroll; between rests the whole slide, text and image, moves sideways. */
+const REST = 0.24 / (N - 1);
+const STOPS = flagships.flatMap((_, i) => {
+  const c = i / (N - 1);
+  return i === 0 ? [0, REST] : i === N - 1 ? [1 - REST, 1] : [c - REST, c + REST];
+});
+const SLIDES = flagships.flatMap((_, i) => [i, i]);
 
 const Story = () => {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const n = flagships.length;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 40 });
+  const at = useTransform(scrollYProgress, STOPS, SLIDES, { ease: easeInOut });
+  const smooth = useSpring(at, { stiffness: 170, damping: 30, mass: 0.5 });
+  // Reduced motion: slides change in one step instead of travelling.
+  const x = useTransform(() => `${(-100 / N) * (reduce ? Math.round(at.get()) : smooth.get())}%`);
+  const fill = useTransform(() => (reduce ? Math.round(at.get()) : smooth.get()) / (N - 1));
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const i = Math.min(n - 1, Math.max(0, Math.floor(v * n)));
-    setActive((prev) => (prev === i ? prev : i));
-  });
+  useMotionValueEvent(at, "change", (v) => setActive(Math.round(v)));
 
   // jump to a project from the rail
   const go = (i: number) => {
     const el = ref.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const travel = el.offsetHeight - window.innerHeight;
-    const y = top + ((i + 0.5) / n) * travel;
+    const y = el.getBoundingClientRect().top + window.scrollY + (i / (N - 1)) * (el.offsetHeight - window.innerHeight);
     const lenis = getLenis();
     if (lenis) lenis.scrollTo(y, { duration: 1.2 });
-    else window.scrollTo({ top: y, behavior: "smooth" });
+    else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const p = flagships[active];
-  const enter = reduce ? { opacity: 0 } : { opacity: 0, y: 28, filter: "blur(10px)" };
-  const exit = reduce ? { opacity: 0 } : { opacity: 0, y: -24, filter: "blur(10px)" };
-
   return (
-    <div ref={ref} className="relative hidden md:block" style={{ height: `${n * 95 + 20}vh` }}>
-      <div className="sticky top-0 flex h-screen items-center">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-center gap-12 px-10 lg:gap-16">
-          {/* Copy */}
-          <div className="relative min-h-[26rem]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={p.slug}
-                initial={enter}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-                exit={exit}
-                transition={{ duration: 0.45, ease: EASE }}
-                className="flex flex-col gap-6"
-              >
-                <div className="flex items-baseline gap-3">
-                  <span className="font-hn text-sm tabular-nums text-ink/35">0{active + 1}</span>
-                  <Meta p={p} />
+    <div ref={ref} className="relative hidden md:block" style={{ height: `${N * 95 + 20}vh` }}>
+      <div className="sticky top-0 h-screen overflow-hidden">
+        <motion.ol className="flex h-full will-change-transform" style={{ x, width: `${N * 100}%` }}>
+          {flagships.map((p, i) => (
+            // Off-screen slides are inert, so Tab never drags the track sideways.
+            <li key={p.slug} className="flex h-full items-center pb-36 pt-6" style={{ width: `${100 / N}%` }} {...(i === active ? {} : { inert: "" })}>
+              <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-center gap-12 px-10 lg:gap-16">
+                <Copy p={p} i={i} />
+                <div className="flex h-[62vh] items-center justify-center">
+                  <Link
+                    to={`/work/${p.slug}`}
+                    aria-label={`${p.name} case study`}
+                    data-sfx="navigate"
+                    className={`no-scale block ${p.device === "phone" ? "w-[min(17rem,27vh)]" : "w-full"}`}
+                  >
+                    <Mockup p={p} />
+                  </Link>
                 </div>
-                <div className="flex items-center gap-4">
-                  <ProjectLogo slug={p.slug} name={p.name} className="h-14 w-14 shadow-[0_10px_24px_-12px_rgba(29,29,31,0.35)]" />
-                  <h3 className="font-hn text-5xl font-medium tracking-[-0.04em] text-ink lg:text-6xl">{p.name}</h3>
-                </div>
-                <p className="max-w-md text-lg leading-relaxed text-ink/60">{p.tagline}</p>
-                {p.pull && <p className="max-w-md text-[15px] leading-relaxed text-ink">{p.pull}</p>}
-                <Stats p={p} />
-                <div>
-                  <Cta to={`/work/${p.slug}`} variant="secondary">
-                    Read the story
-                  </Cta>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Device */}
-          <div className="relative flex h-[72vh] items-center justify-center">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={p.slug}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 40, filter: "blur(12px)" }}
-                animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.03, y: -30, filter: "blur(12px)" }}
-                transition={{ duration: 0.55, ease: EASE }}
-                className={p.device === "phone" ? "w-[min(17rem,30vh)]" : "w-full"}
-              >
-                <Link to={`/work/${p.slug}`} aria-label={`${p.name} case study`} data-sfx="navigate" className="no-scale block">
-                  <Mockup p={p} />
-                </Link>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+              </div>
+            </li>
+          ))}
+        </motion.ol>
 
         {/* Progress rail */}
-        <nav aria-label="Flagship projects" className="absolute bottom-28 left-1/2 w-[min(56rem,calc(100%-5rem))] -translate-x-1/2">
-          <div className="relative mb-3 h-px w-full bg-ink/10">
-            <motion.div className="absolute inset-y-0 left-0 w-full origin-left bg-ink" style={{ scaleX: bar }} />
+        <nav aria-label="Flagship projects" className="absolute bottom-24 left-1/2 w-[min(56rem,calc(100%-5rem))] -translate-x-1/2">
+          <div className="relative h-px w-full bg-ink/10">
+            <motion.div className="absolute inset-y-0 left-0 w-full origin-left bg-ink" style={{ scaleX: fill }} />
           </div>
           <ol className="grid grid-cols-6 gap-2">
             {flagships.map((f, i) => (
@@ -144,9 +136,10 @@ const Story = () => {
                 <button
                   type="button"
                   onClick={() => go(i)}
+                  aria-current={i === active ? "true" : undefined}
                   data-sfx="tap"
-                  className={`no-scale w-full truncate text-left text-[12px] transition-colors duration-300 ${
-                    i === active ? "text-ink" : "text-ink/35 hover:text-ink/70"
+                  className={`no-scale min-h-11 w-full truncate text-left text-[12px] transition-colors duration-300 ${
+                    i === active ? "font-medium text-ink" : "text-ink/55 hover:text-ink"
                   }`}
                 >
                   {f.name}
@@ -160,44 +153,60 @@ const Story = () => {
   );
 };
 
-// ---------------------------------------------------- Mobile: stacked
+// ---------------------------------------------------- Phones: swipe across
 
-const Stack = () => (
-  <ol className="flex flex-col gap-20 px-4 md:hidden">
-    {flagships.map((p, i) => (
-      <li key={p.slug}>
-        <Reveal className="flex flex-col gap-6">
-          <Link
-            to={`/work/${p.slug}`}
-            aria-label={`${p.name} case study`}
-            data-sfx="navigate"
-            className={`no-scale mx-auto block ${p.device === "phone" ? "w-[62%]" : "w-full"}`}
+const Swipe = () => {
+  const ref = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+  const slideWidth = () => (ref.current?.children[1] as HTMLElement).offsetLeft - (ref.current?.children[0] as HTMLElement).offsetLeft;
+  const go = (i: number) => ref.current?.scrollTo({ left: i * slideWidth() });
+
+  return (
+    <div className="md:hidden">
+      <ol
+        ref={ref}
+        aria-label="Flagship projects"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+          setActive(end ? N - 1 : Math.round(el.scrollLeft / slideWidth()));
+        }}
+        className="no-scrollbar relative flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 motion-safe:scroll-smooth"
+      >
+        {flagships.map((p, i) => (
+          <li key={p.slug} className="flex w-[84vw] shrink-0 snap-start flex-col gap-6">
+            <Link
+              to={`/work/${p.slug}`}
+              aria-label={`${p.name} case study`}
+              data-sfx="navigate"
+              className="no-scale flex h-[25rem] items-center justify-center"
+            >
+              <div className={p.device === "phone" ? "w-[10.75rem]" : "w-full"}>
+                <Mockup p={p} />
+              </div>
+            </Link>
+            <Copy p={p} i={i} />
+          </li>
+        ))}
+      </ol>
+      <div className="mt-6 flex justify-center" role="group" aria-label="Choose a project">
+        {flagships.map((f, i) => (
+          <button
+            key={f.slug}
+            type="button"
+            aria-label={f.name}
+            aria-current={i === active ? "true" : undefined}
+            onClick={() => go(i)}
+            data-sfx="tap"
+            className="no-scale flex h-11 w-11 items-center justify-center"
           >
-            <Mockup p={p} />
-          </Link>
-          <div className="flex flex-col gap-3">
-            <div className="flex items-baseline gap-3">
-              <span className="font-hn text-sm tabular-nums text-ink/35">0{i + 1}</span>
-              <Meta p={p} />
-            </div>
-            <div className="flex items-center gap-3">
-              <ProjectLogo slug={p.slug} name={p.name} className="h-11 w-11" />
-              <h3 className="font-hn text-4xl font-medium tracking-[-0.04em] text-ink">{p.name}</h3>
-            </div>
-            <p className="text-base leading-relaxed text-ink/60">{p.tagline}</p>
-            {p.pull && <p className="text-[15px] leading-relaxed text-ink">{p.pull}</p>}
-          </div>
-          <Stats p={p} />
-          <div>
-            <Cta to={`/work/${p.slug}`} variant="secondary">
-              Read the story
-            </Cta>
-          </div>
-        </Reveal>
-      </li>
-    ))}
-  </ol>
-);
+            <span className={`h-2 w-2 rounded-full bg-ink transition-[opacity,scale] duration-300 ${i === active ? "scale-125" : "opacity-25"}`} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 // ------------------------------------------------------- Bento teaser
 //
@@ -383,7 +392,7 @@ const Bento = () => (
   </div>
 );
 
-/** Home: the flagships as a scroll story, then the rest of the work as a bento. */
+/** Home: the flagships sliding sideways, then the rest of the work as a bento. */
 const Work = () => (
   <section id="work" className="relative z-10 py-28 sm:py-36">
     <div className="mx-auto max-w-6xl px-4 sm:px-10">
@@ -396,7 +405,7 @@ const Work = () => (
 
     <div className="mt-16 md:mt-4">
       <Story />
-      <Stack />
+      <Swipe />
     </div>
 
     <Bento />

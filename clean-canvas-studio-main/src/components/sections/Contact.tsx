@@ -12,15 +12,21 @@ const ELSEWHERE = [
   ["GitHub", LINKS.github],
   ["Facebook", LINKS.facebook],
   ["Medium", LINKS.medium],
+  ["X", LINKS.x],
+  ["TikTok", LINKS.tiktok],
+  ["Instagram", LINKS.instagram],
   ["Wika PH", LINKS.wika],
 ] as const;
 
 const PAGES = [
+  ["Work with me", "/work-with-me"],
   ["About", "/about"],
   ["Work", "/work"],
   ["Events & speaking", "/events"],
   ["Awards", "/awards"],
   ["Writing", "/writing"],
+  ["Questions and answers", "/faq"],
+  ["Press kit", "/press-kit"],
 ] as const;
 
 const Contact = () => {
@@ -46,7 +52,8 @@ const Contact = () => {
         />
 
         <Reveal className="mt-12 flex flex-wrap items-center gap-3" delay={0.15}>
-          <Cta onClick={copy} aria-label={`Copy ${EMAIL}`}>
+          <Cta to="/work-with-me">Work with me</Cta>
+          <Cta onClick={copy} variant="secondary" aria-label={`Copy ${EMAIL}`}>
             {copied ? <Check size={17} strokeWidth={1.8} /> : <Copy size={17} strokeWidth={1.8} />}
             {copied ? "Copied" : EMAIL}
           </Cta>

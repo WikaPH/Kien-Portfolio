@@ -718,6 +718,9 @@
       "h": 875
     },
     "press": {
+      "gma-saksi": { "src": "/press/gma-saksi.webp", "alt": "Wika PH on GMA Saksi", "kind": "poster", "w": 1280, "h": 720 },
+      "one-ph": { "src": "/press/one-ph.webp", "alt": "Wika PH on One PH Specials", "kind": "poster", "w": 1280, "h": 720 },
+      "manila-times": { "src": "/press/manila-times.webp", "alt": "Wika PH in The Manila Times Campus Press", "kind": "poster", "w": 1200, "h": 564 },
       "frequency-news": {
         "src": "/press/frequency-news.webp",
         "alt": "Kien Serapio presenting the 'Meet Wika PH' team slide at the Wika launch event, as featured by Frequency News",

@@ -12,6 +12,7 @@ const NAV = [
   { to: "/events", label: "Events" },
   { to: "/awards", label: "Awards" },
   { to: "/writing", label: "Writing" },
+  { to: "/work-with-me", label: "Work with me" },
 ];
 
 const ICONS = {
@@ -156,7 +157,7 @@ export const Island = () => {
                   className="flex items-center gap-0.5 px-2"
                 >
                   {NAV.map((n) => {
-                    const active = n.to === "/" ? location.pathname === "/" : location.pathname.startsWith(n.to);
+                    const active = n.to === "/" ? location.pathname === "/" : location.pathname === n.to || location.pathname.startsWith(`${n.to}/`);
                     return (
                       <li key={n.to}>
                         <Link

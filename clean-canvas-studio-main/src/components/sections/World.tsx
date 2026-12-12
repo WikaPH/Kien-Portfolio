@@ -65,8 +65,8 @@ const World = () => {
           </Reveal>
           <Reveal delay={0.25} className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-ink/10 pt-8">
             <div>
-              <div className="text-4xl font-medium tracking-[-0.04em]">39%</div>
-              <div className="mt-1 text-sm text-ink/55">of Wika PH learners live outside the Philippines</div>
+              <div className="text-4xl font-medium tracking-[-0.04em]">50%</div>
+              <div className="mt-1 text-sm text-ink/55">of new Wika PH learners live outside the Philippines</div>
             </div>
             <div>
               <div className="text-4xl font-medium tracking-[-0.04em]">1,917</div>

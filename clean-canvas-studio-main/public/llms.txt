@@ -7,6 +7,9 @@
 - GitHub: https://github.com/kienserapio
 - Facebook: https://www.facebook.com/kienserapio28
 - Medium: https://medium.com/@kienserapio
+- X: https://x.com/kienserapio
+- TikTok: https://www.tiktok.com/@imjustkien
+- Instagram: https://www.instagram.com/serapiokien
 - Email: kienleriss28@gmail.com
 - Resume (PDF): https://www.kienserapio.com/Kien-Serapio-Resume-2026.pdf
 
@@ -14,13 +17,20 @@
 
 A language-learning app for the languages of the Philippines: Tagalog, Cebuano, Ilocano, Hiligaynon and Asi today, expanding to ten. Short lessons, quizzes, streaks and leagues, plus Dialecto, a voice AI tutor. https://wikaph.com
 
-First month on the App Store (September 1–30, 2026; source: https://www.wikaph.com/updates/wika-ph-september-2026):
-- 4,790 App Store downloads; 161+ Android beta testers
-- 2,038 new learners; 2,106 total accounts by September 30
-- 14,356 lessons completed; 93.5% average quiz accuracy
-- 1,373 weekly active learners at peak
-- 39% of learners outside the Philippines; 31% learn to connect with family
+Totals from launch (September 1, 2026) to November 30, 2026:
+- 6,710 downloads on the App Store and Google Play (to October 31, 2026)
+- 3,900+ learners; 41,500+ lessons completed
+- 1,373 weekly active learners and 93.5% average quiz accuracy in the best month (September)
+- Half of new learners live outside the Philippines; 36% learn to connect with family
 - 4.8 stars on the App Store
+- Latest public release: https://www.wikaph.com/updates/wika-ph-october-2026
+
+## Work with Kien (https://www.kienserapio.com/work-with-me)
+
+- **Scoping sprint**: a workflow map, a build plan in phases, and a quote.
+- **Build**: AI products and custom software, built in phases with acceptance checks.
+- **Support**: monthly fixes, monitoring and improvements after launch.
+- **Talks and workshops** on building with AI: https://www.kienserapio.com/ai-workshops-philippines
 
 ## Experience
 
@@ -68,6 +78,9 @@ First month on the App Store (September 1–30, 2026; source: https://www.wikaph
 
 ## Press
 
+- GMA Saksi (TV), Oct 23, 2026: https://www.youtube.com/watch?v=ib9JK_b-xjg
+- One PH, One PH Specials (TV), Oct 23, 2026: https://www.youtube.com/watch?v=gOxTIei7Twc
+- The Manila Times, "Wika: A fun way to learn PH languages", Oct 15, 2026: https://www.manilatimes.net/2026/10/15/campus-press/wika-a-fun-way-to-learn-ph-languages/2445379
 - DZMM TeleRadyo, Dekalibreng Balita, Sept 2026: https://www.facebook.com/reel/2938414476513200
 - Radyo Pilipinas, "Makabagong language app na 'Wika PH,' inilunsad upang sagipin ang mga rehiyonal at katutubong wika sa bansa", Oct 6, 2026: https://radyopilipinas.ph/2026/10/06/makabagong-language-app-na-wika-ph-inilunsad-upang-sagipin-ang-mga-rehiyonal-at-katutubong-wika-sa-bansa/
 - Frequency News (Canada), "Wika PH helps diaspora Filipinos reconnect through language", Oct 2026: https://www.frequencynews.ca/news/wika-ph-helps-diaspora-filipinos-reconnect-through-language/
@@ -83,3 +96,11 @@ First month on the App Store (September 1–30, 2026; source: https://www.wikaph
 - [Events & speaking](https://www.kienserapio.com/events)
 - [Awards](https://www.kienserapio.com/awards)
 - [Writing](https://www.kienserapio.com/writing)
+- [Work with me](https://www.kienserapio.com/work-with-me)
+- [Questions and answers](https://www.kienserapio.com/faq)
+- [Press kit](https://www.kienserapio.com/press-kit)
+- [How do I hire an AI engineer in the Philippines?](https://www.kienserapio.com/ai-developer-philippines)
+- [What does an AI chatbot for a small business cost?](https://www.kienserapio.com/ai-chatbot-for-business)
+- [How long does it take to build an app MVP?](https://www.kienserapio.com/mvp-development-philippines)
+- [Can AI run without the internet?](https://www.kienserapio.com/offline-ai)
+- [Who can run an AI workshop in the Philippines?](https://www.kienserapio.com/ai-workshops-philippines)

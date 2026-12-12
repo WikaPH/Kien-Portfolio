@@ -11,6 +11,7 @@ import { ScrollProgress } from "@/components/fx/ScrollProgress";
 import Island from "@/components/Island";
 import Dock from "@/components/Dock";
 import CvModal from "@/components/CvModal";
+import { answers } from "@/data/answers";
 import Home from "./pages/Home.tsx";
 
 // Everything but the home page is split out so the first paint stays small.
@@ -21,6 +22,10 @@ const Events = lazy(() => import("./pages/Events.tsx"));
 const Awards = lazy(() => import("./pages/Awards.tsx"));
 const Writing = lazy(() => import("./pages/Writing.tsx"));
 const Article = lazy(() => import("./pages/Article.tsx"));
+const WorkWithMe = lazy(() => import("./pages/WorkWithMe.tsx"));
+const Answer = lazy(() => import("./pages/Answer.tsx"));
+const Faq = lazy(() => import("./pages/Faq.tsx"));
+const PressKit = lazy(() => import("./pages/PressKit.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Cursor = lazy(() => import("@/components/fx/Cursor"));
 
@@ -67,6 +72,14 @@ const AppRoutes = () => {
         <Route path="/awards" element={<Page><Awards /></Page>} />
         <Route path="/writing" element={<Page><Writing /></Page>} />
         <Route path="/writing/:slug" element={<Page><Article /></Page>} />
+        <Route path="/work-with-me" element={<Page><WorkWithMe /></Page>} />
+        <Route path="/faq" element={<Page><Faq /></Page>} />
+        <Route path="/press-kit" element={<Page><PressKit /></Page>} />
+        {answers.map((a) => (
+          <Route key={a.path} path={a.path} element={<Page><Answer /></Page>} />
+        ))}
+        <Route path="/hire-me" element={<Navigate to="/work-with-me" replace />} />
+        <Route path="/media-kit" element={<Navigate to="/press-kit" replace />} />
         {/* old URLs */}
         <Route path="/achievements" element={<Navigate to="/awards" replace />} />
         <Route path="/speaking" element={<Navigate to="/events" replace />} />

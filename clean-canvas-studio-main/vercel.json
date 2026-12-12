@@ -4,6 +4,8 @@
   "redirects": [
     { "source": "/achievements", "destination": "/awards", "permanent": true },
     { "source": "/speaking", "destination": "/events", "permanent": true },
-    { "source": "/projects", "destination": "/work", "permanent": true }
+    { "source": "/projects", "destination": "/work", "permanent": true },
+    { "source": "/hire-me", "destination": "/work-with-me", "permanent": true },
+    { "source": "/media-kit", "destination": "/press-kit", "permanent": true }
   ]
 }
