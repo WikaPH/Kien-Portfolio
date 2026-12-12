@@ -6,7 +6,7 @@
 import { answers, type Answer } from "@/data/answers";
 import { mediaFor, projects, type Project } from "@/data/projects";
 import { articles, type ArticleMeta } from "@/data/writing";
-import { ABOUT_FAQS, HIRING_FAQS, OFFERS } from "@/data/services";
+import { ALL_FAQS, HIRING_FAQS, OFFERS } from "@/data/services";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 
 export type PageMeta = {
@@ -84,17 +84,17 @@ export const PAGES = {
     text: [...OFFERS.map((o) => ({ h: o.name, p: [o.blurb, ...o.gets] })), ...HIRING_FAQS.slice(0, 5).map((f) => ({ h: f.q, p: [f.a] }))],
   },
   faq: {
-    title: "Questions and answers | Kien Serapio",
-    description: "What Kien Serapio builds, how projects are priced, how he keeps AI accurate, and how to invite him to speak.",
+    title: "AI, software and design questions answered | Kien Serapio",
+    description: "Plain answers on AI for business, custom software, design and starting a company, from Kien Serapio, Founder of Wika PH and AI engineer.",
     path: "/faq",
     ld: [
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: [...HIRING_FAQS, ...ABOUT_FAQS].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        mainEntity: ALL_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
-    text: [...HIRING_FAQS, ...ABOUT_FAQS].map((f) => ({ h: f.q, p: [f.a] })),
+    text: ALL_FAQS.map((f) => ({ h: f.q, p: f.help ? [f.a, `How I can help: ${f.help}`] : [f.a] })),
   },
 } satisfies Record<string, PageMeta>;
 
