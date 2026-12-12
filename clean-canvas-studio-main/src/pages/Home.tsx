@@ -3,6 +3,7 @@ import Seo from "@/components/Seo";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Wika from "@/components/sections/Wika";
+import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 import { flagships } from "@/data/projects";
 
@@ -16,10 +17,7 @@ const Work = lazy(() => import("@/components/sections/Work"));
 const Writing = lazy(() => import("@/components/sections/Writing"));
 const Contact = lazy(() => import("@/components/sections/Contact"));
 
-const TITLE = "Kien Serapio — Founder of Wika PH, AI Engineer & Software Developer";
-
-const DESCRIPTION =
-  "Kien Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI Engineer and Software Developer from Quezon City building offline AI, enterprise systems and apps used worldwide.";
+const { title: TITLE, description: DESCRIPTION } = PAGES.home;
 
 /** Module scope keeps the object reference stable across renders. */
 const HOME_JSON_LD = {
@@ -47,7 +45,7 @@ const HOME_JSON_LD = {
  */
 const Home = () => (
   <main className="relative min-h-screen">
-    <Seo title={TITLE} description={DESCRIPTION} path="/" type="profile" jsonLd={HOME_JSON_LD} />
+    <Seo {...PAGES.home} jsonLd={HOME_JSON_LD} />
     <Hero />
     <About />
     <Wika />

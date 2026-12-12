@@ -7,15 +7,14 @@ import Photo from "@/components/kit/Photo";
 import ProjectLogo from "@/components/kit/ProjectLogo";
 import { Reveal } from "@/components/fx/Reveal";
 import { ThreeDMarquee } from "@/components/ui/3d-marquee";
+import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL, absoluteUrl } from "@/lib/site";
 import { CATEGORIES, mediaFor, projects, type Category, type Project } from "@/data/projects";
 
 type Filter = "All" | Category;
 const FILTERS: Filter[] = ["All", ...CATEGORIES];
 
-const TITLE = "Work — Kien Serapio";
-const DESCRIPTION =
-  "Products by Kien Serapio: Wika PH, Dialecto, ATLAS, EverythingOS, OneTUP and more. AI systems, client work and community platforms, with the impact behind each.";
+const { title: TITLE, description: DESCRIPTION } = PAGES.work;
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -144,7 +143,7 @@ const Work = () => {
 
   return (
     <main className="relative z-10 pb-40">
-      <Seo title={TITLE} description={DESCRIPTION} path="/work" jsonLd={JSON_LD} />
+      <Seo {...PAGES.work} jsonLd={JSON_LD} />
 
       {/* Hero: title over a slowly drifting wall of screens */}
       <section className="relative overflow-hidden pt-32 sm:pt-40">

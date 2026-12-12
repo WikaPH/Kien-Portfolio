@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { createServer, defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
@@ -45,6 +45,47 @@ const writingIndex = (): Plugin => {
   };
 };
 
+/**
+ * One HTML file per public route (about.html, work/wika-ph.html, ...) plus 404.html, from the built index.html and
+ * src/lib/page-meta.ts. vercel.json serves them without the extension (cleanUrls), so a real page returns 200 with
+ * its own title and canonical, and an unknown address returns a real 404.
+ */
+const routeHtml = (): Plugin => {
+  let outDir = "dist";
+  return {
+    name: "route-html",
+    apply: "build",
+    configResolved: (c) => {
+      outDir = path.resolve(c.root, c.build.outDir);
+    },
+    closeBundle: {
+      sequential: true,
+      async handler() {
+        const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: "custom", optimizeDeps: { noDiscovery: true }, logLevel: "error" });
+        try {
+          const { allPages } = await vite.ssrLoadModule("/src/lib/page-meta.ts");
+          const html = await vite.ssrLoadModule("/src/lib/route-html.ts");
+          const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+          const pages = allPages();
+          // The sitemap (scripts/generate-sitemap.mjs) must list exactly the pages that exist.
+          const listed = [...fs.readFileSync(path.join(outDir, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]).sort();
+          const built = pages.map((p: { path: string }) => p.path).sort();
+          if (listed.join() !== built.join()) throw new Error(`route-html: sitemap and pages differ\n${listed}\n${built}`);
+          for (const p of pages) {
+            const file = path.join(outDir, p.path === "/" ? "index.html" : `${p.path.slice(1)}.html`);
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            fs.writeFileSync(file, html.routeHtml(template, p));
+          }
+          fs.writeFileSync(path.join(outDir, "404.html"), html.notFoundHtml(template));
+          console.log(`route-html: ${pages.length} pages + 404`);
+        } finally {
+          await vite.close();
+        }
+      },
+    },
+  };
+};
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
@@ -58,6 +99,7 @@ export default defineConfig(({ mode }) => ({
     // Articles in src/content/writing/*.mdx; frontmatter is exported as `frontmatter`
     { enforce: "pre" as const, ...mdx({ remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm], providerImportSource: "@mdx-js/react" }) },
     writingIndex(),
+    routeHtml(),
     react(),
     mode === "development" && componentTagger(),
   ].filter(Boolean),

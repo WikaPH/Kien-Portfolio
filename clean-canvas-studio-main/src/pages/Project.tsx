@@ -10,11 +10,10 @@ import ProjectLogo from "@/components/kit/ProjectLogo";
 import { Eyebrow, Reveal, SplitWords } from "@/components/fx/Reveal";
 import { CountUp } from "@/components/fx/CountUp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { projectMeta } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL, absoluteUrl } from "@/lib/site";
 import { mediaFor, projectBySlug, projects, type MediaImage, type Project as P } from "@/data/projects";
 import NotFound from "./NotFound";
-
-const clip = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/[\s,.;:]+\S*$/, "")}…`);
 
 const APP_CATEGORY: Record<P["category"], string> = {
   Flagship: "EducationalApplication",
@@ -149,8 +148,6 @@ const Project = () => {
     if (!p) return null;
     const m = mediaFor(p.slug);
     const cover = m.cover ?? m.images[0]?.src;
-    const title = clip(`${p.name} — Kien Serapio`, 60);
-    const description = clip(`${p.tagline} ${p.problem}`, 155);
     const url = absoluteUrl(`/work/${p.slug}`);
     const jsonLd = {
       "@context": "https://schema.org",
@@ -178,7 +175,7 @@ const Project = () => {
         },
       ],
     };
-    return { title, description, image: cover ? `${SITE_URL}${cover}` : undefined, jsonLd };
+    return { ...projectMeta(p), jsonLd };
   }, [p]);
 
   if (!p || !seo) return <NotFound />;
@@ -191,15 +188,7 @@ const Project = () => {
 
   return (
     <main className="relative z-10 pb-40">
-      <Seo
-        title={seo.title}
-        description={seo.description}
-        path={`/work/${p.slug}`}
-        type="article"
-        image={seo.image}
-        imageAlt={`${p.name}: ${p.tagline}`}
-        jsonLd={seo.jsonLd}
-      />
+      <Seo {...seo} />
 
       {/* Header */}
       <section className="mx-auto max-w-6xl px-4 pt-32 sm:px-10 sm:pt-40">
