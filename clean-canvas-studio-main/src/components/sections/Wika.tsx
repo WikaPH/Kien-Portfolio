@@ -84,7 +84,7 @@ const Wika = () => (
           <div className="mt-6 max-w-md text-ink/60 md:mt-12">
             {WIKA.headline.label} since September 2026.{" "}
             <LinkPreview url={WIKA.release} className="font-medium text-ink underline decoration-ink/25 underline-offset-4">
-              Read the latest release
+              Read the October report
             </LinkPreview>
           </div>
         </Reveal>

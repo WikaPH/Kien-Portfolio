@@ -18,7 +18,7 @@
 A language-learning app for the languages of the Philippines: Tagalog, Cebuano, Ilocano, Hiligaynon and Asi today, expanding to ten. Short lessons, quizzes, streaks and leagues, plus Dialecto, a voice AI tutor. https://wikaph.com
 
 Totals from launch (September 1, 2026) to November 30, 2026:
-- 6,710 downloads on the App Store and Google Play (to October 31, 2026)
+- 7,600 downloads on the App Store and Google Play (as of December 12, 2026)
 - 3,900+ learners; 41,500+ lessons completed
 - 1,373 weekly active learners and 93.5% average quiz accuracy in the best month (September)
 - Half of new learners live outside the Philippines; 36% learn to connect with family

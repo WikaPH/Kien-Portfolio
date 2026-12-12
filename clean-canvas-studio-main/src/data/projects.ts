@@ -58,7 +58,7 @@ export const projects: Project[] = [
     who:
       "Learners across Luzon, Metro Manila, the Visayas and Mindanao, and the Filipino diaspora: half of new learners live outside the Philippines, and 36% study to connect with family.",
     impact: [
-      { value: 6710, label: "downloads, App Store and Google Play" },
+      { value: 7600, label: "downloads, App Store and Google Play" },
       { value: 3900, suffix: "+", label: "learners" },
       { value: 41500, suffix: "+", label: "lessons completed" },
       { value: 93.5, suffix: "%", label: "quiz accuracy in the best month", decimals: 1 },
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     ],
     ai: "Dialecto pairs speech-to-text with Cartesia’s real-time voices so learners can hold a spoken conversation in a regional language and get corrected as they go.",
     stack: ["React Native", "Expo", "TypeScript", "Supabase", "Cartesia", "Groq", "Zustand", "TanStack Query"],
-    pull: "6,710 downloads and more than 3,900 learners since September 2026. Half of new learners live outside the Philippines.",
+    pull: "7,600 downloads and more than 3,900 learners since September 2026. Half of new learners live outside the Philippines.",
   },
   {
     slug: "dialecto",

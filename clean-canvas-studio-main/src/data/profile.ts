@@ -49,14 +49,14 @@ export const BIONOTE =
  */
 export const WIKA = {
   asOf: "November 30, 2026",
-  /** The last month with published store figures. */
-  downloadsAsOf: "October 31, 2026",
+  /** Total across both stores, confirmed by Kien on this date. */
+  downloadsAsOf: "December 12, 2026",
   url: "https://wikaph.com",
   appStore: "https://apps.apple.com/ph/app/wika-ph-filipino-languages/id6795520282",
   release: "https://www.wikaph.com/updates/wika-ph-october-2026",
   lede:
     "A language-learning app for the languages of the Philippines. Short lessons, quizzes and daily streaks in Tagalog, Cebuano, Ilocano, Hiligaynon and Asi, with Dialecto, a voice AI tutor you can talk to. Five languages today, expanding to ten.",
-  headline: { value: 6710, label: "downloads on the App Store and Google Play" },
+  headline: { value: 7600, label: "downloads on the App Store and Google Play" },
   stats: [
     { value: 3900, suffix: "+", label: "learners signed up" },
     { value: 41500, suffix: "+", label: "lessons completed" },
@@ -94,7 +94,7 @@ export const experiences: Experience[] = [
     place: "Manila",
     logo: "/logos/icon.png",
     bullets: [
-      "Founded and scaled an AI-powered language-learning platform for Philippine languages: 6,710 downloads and more than 3,900 learners since September 2026.",
+      "Founded and scaled an AI-powered language-learning platform for Philippine languages: 7,600 downloads and more than 3,900 learners since September 2026.",
       "Built Dialecto, a conversational voice tutor for regional languages, and lead a cross-functional team of six.",
       "Partnered with the Romblon Provincial Office to validate regional language content.",
     ],
