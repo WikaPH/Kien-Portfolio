@@ -25,11 +25,12 @@ const Article = lazy(() => import("./pages/Article.tsx"));
 const WorkWithMe = lazy(() => import("./pages/WorkWithMe.tsx"));
 const Answer = lazy(() => import("./pages/Answer.tsx"));
 const Faq = lazy(() => import("./pages/Faq.tsx"));
-const PressKit = lazy(() => import("./pages/PressKit.tsx"));
+const Contact = lazy(() => import("@/components/sections/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Cursor = lazy(() => import("@/components/fx/Cursor"));
 
-const Page = ({ children }: { children: React.ReactNode }) => {
+/** Every page ends with the contact section, unless `bare`: home has its own and Work with me is the form itself. */
+const Page = ({ children, bare = false }: { children: React.ReactNode; bare?: boolean }) => {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -38,7 +39,16 @@ const Page = ({ children }: { children: React.ReactNode }) => {
       exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
       transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
     >
-      <Suspense fallback={<div className="min-h-screen" />}>{children}</Suspense>
+      <Suspense fallback={<div className="min-h-screen" />}>
+        {bare ? (
+          children
+        ) : (
+          <>
+            <div className="[&>main]:!pb-8">{children}</div>
+            <Contact />
+          </>
+        )}
+      </Suspense>
     </motion.div>
   );
 };
@@ -64,7 +74,7 @@ const AppRoutes = () => {
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Page><Home /></Page>} />
+        <Route path="/" element={<Page bare><Home /></Page>} />
         <Route path="/about" element={<Page><About /></Page>} />
         <Route path="/work" element={<Page><Work /></Page>} />
         <Route path="/work/:slug" element={<Page><Project /></Page>} />
@@ -72,19 +82,17 @@ const AppRoutes = () => {
         <Route path="/awards" element={<Page><Awards /></Page>} />
         <Route path="/writing" element={<Page><Writing /></Page>} />
         <Route path="/writing/:slug" element={<Page><Article /></Page>} />
-        <Route path="/work-with-me" element={<Page><WorkWithMe /></Page>} />
+        <Route path="/work-with-me" element={<Page bare><WorkWithMe /></Page>} />
         <Route path="/faq" element={<Page><Faq /></Page>} />
-        <Route path="/press-kit" element={<Page><PressKit /></Page>} />
         {answers.map((a) => (
           <Route key={a.path} path={a.path} element={<Page><Answer /></Page>} />
         ))}
         <Route path="/hire-me" element={<Navigate to="/work-with-me" replace />} />
-        <Route path="/media-kit" element={<Navigate to="/press-kit" replace />} />
         {/* old URLs */}
         <Route path="/achievements" element={<Navigate to="/awards" replace />} />
         <Route path="/speaking" element={<Navigate to="/events" replace />} />
         <Route path="/projects" element={<Navigate to="/work" replace />} />
-        <Route path="*" element={<Page><NotFound /></Page>} />
+        <Route path="*" element={<Page bare><NotFound /></Page>} />
       </Routes>
     </AnimatePresence>
   );

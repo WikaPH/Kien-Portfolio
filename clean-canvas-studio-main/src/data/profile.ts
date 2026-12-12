@@ -37,10 +37,6 @@ export const ROLES = [
   "PH100 Brightest Minds Under 30",
 ];
 
-/** Two sentences for event programs and captions. */
-export const SHORT_BIO =
-  "Kien Serapio is the Founder and CEO of Wika PH, an app that teaches the languages of the Philippines. He is an AI engineer, a software developer and one of StellarPH’s PH100 Brightest Minds Under 30.";
-
 /** The formal bionote (third person), shown right after the hero. */
 export const BIONOTE =
   "Kien Leriss R. Serapio is the Founder and Chief Executive Officer of Wika PH, a Philippine EdTech startup dedicated to preserving and teaching regional Filipino languages, which reached more than 3,900 learners in its first three months. He is recognized among StellarPH’s PH100 Brightest Minds Under 30. He works professionally as a software developer and AI engineer, specializing in automated workflows, offline and on-device AI, and enterprise systems that replace paper with software.";

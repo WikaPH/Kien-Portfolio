@@ -1,7 +1,5 @@
 import Seo from "@/components/Seo";
-import { Reveal } from "@/components/fx/Reveal";
 import Crumbs from "@/components/kit/Crumbs";
-import Cta from "@/components/kit/Cta";
 import Faqs from "@/components/kit/Faqs";
 import SectionHead from "@/components/kit/SectionHead";
 import { ABOUT_FAQS, HIRING_FAQS } from "@/data/services";
@@ -26,9 +24,6 @@ const Faq = () => (
       </h2>
       <Faqs items={ABOUT_FAQS} />
     </section>
-    <Reveal className="mt-14">
-      <Cta to="/work-with-me">Work with me</Cta>
-    </Reveal>
   </main>
 );
 

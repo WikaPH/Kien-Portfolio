@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import Seo from "@/components/Seo";
 import Hero from "@/components/sections/Hero";
+import FeaturedBy from "@/components/sections/FeaturedBy";
 import About from "@/components/sections/About";
 import Wika from "@/components/sections/Wika";
 import { PAGES } from "@/lib/page-meta";
@@ -40,13 +41,14 @@ const HOME_JSON_LD = {
 };
 
 /**
- * One page, in story order: who I am → the company I founded → recognition →
+ * One page, in story order: who featured me → who I am → the company I founded → recognition →
  * press → stage → experience → reach → the work → writing → contact.
  */
 const Home = () => (
   <main className="relative min-h-screen">
     <Seo {...PAGES.home} jsonLd={HOME_JSON_LD} />
     <Hero />
+    <FeaturedBy />
     <About />
     <Wika />
     <Suspense fallback={<div className="min-h-screen" />}>

@@ -1,7 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Fragment, useRef } from "react";
-import Cta from "@/components/kit/Cta";
-import FeaturedBy from "@/components/sections/FeaturedBy";
 import { NAME, ROLES } from "@/data/profile";
 
 /** ms → inline animation-delay */
@@ -40,7 +38,7 @@ const RolesRun = ({ hidden = false }: { hidden?: boolean }) => (
 
 /**
  * Hero. Load sequence (no preloader): greeting → letters rise → portrait lifts
- * out of a blur → roles slide in the opposite direction → press strip, buttons + island.
+ * out of a blur → roles slide in the opposite direction → footer + island.
  * On scroll the name and roles drift apart and the portrait sinks slower than
  * the page, for depth.
  */
@@ -88,46 +86,49 @@ const Hero = () => {
       </div>
 
       {/* Portrait: tall enough that the head reaches the top of the name */}
-      <motion.div
-        className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center"
-        style={{ y: portraitY, scale: portraitScale, transformOrigin: "50% 100%" }}
-      >
-        <img
-          src="/kien-cutout.webp"
-          alt="Portrait of Kien Serapio"
-          width={1180}
-          height={1130}
-          {...{ fetchpriority: "high" }}
-          decoding="async"
-          className="anim-portrait h-[86svh] w-auto max-w-none object-contain object-bottom sm:h-[90svh]"
-          style={{
-            ...at(380),
-            WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
-            maskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
-          }}
-        />
-      </motion.div>
+      {/* The outer mask stays put, so the sinking portrait fades into the page instead of being cut off */}
+      <div className="pointer-events-none absolute inset-0 z-20 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]">
+        <motion.div
+          className="absolute inset-0 flex items-end justify-center"
+          style={{ y: portraitY, scale: portraitScale, transformOrigin: "50% 100%" }}
+        >
+          <img
+            src="/kien-cutout.webp"
+            alt="Portrait of Kien Serapio"
+            width={1180}
+            height={1130}
+            {...{ fetchpriority: "high" }}
+            decoding="async"
+            className="anim-portrait h-[86svh] w-auto max-w-none object-contain object-bottom sm:h-[90svh]"
+            style={{
+              ...at(380),
+              WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
+              maskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
+            }}
+          />
+        </motion.div>
+      </div>
 
-      {/* Who I am and the two ways in, beside the portrait on wide screens; then the press strip, just above the dock */}
-      <motion.div style={{ opacity: fade }} className="absolute inset-x-0 bottom-0 z-30 px-4 pb-24 font-hn sm:px-10 sm:pb-28">
-        <div className="flex flex-col gap-5 lg:items-start">
-          {/* Hidden on small screens, where it would sit on the portrait; the roles line above says the same. */}
-          <div className="anim-fade-up hidden text-sm leading-relaxed text-ink/70 lg:block" style={at(1150)}>
-            <div className="font-medium text-ink">Founder &amp; CEO, Wika PH</div>
-            <div>AI engineer and software developer</div>
-            <div>Quezon City, Philippines</div>
-          </div>
-          <div className="anim-fade-up flex gap-2 sm:justify-center lg:flex-col lg:items-start xl:flex-row" style={at(1250)}>
-            <Cta to="/work-with-me" className="flex-1 sm:flex-none">
-              Work with me
-            </Cta>
-            <Cta to="/events#invite" variant="secondary" className="flex-1 sm:flex-none">
-              Invite me to speak
-            </Cta>
-          </div>
+      {/* Footer */}
+      <motion.div
+        style={{ opacity: fade }}
+        className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-24 font-hn text-xs leading-relaxed text-ink sm:px-10 sm:pb-28 sm:text-sm sm:text-ink/70 lg:pb-9"
+      >
+        <div className="anim-fade-up" style={at(1250)}>
+          <div className="text-ink">Founder &amp; CEO, Wika PH</div>
+          <div>AI Engineer &amp; Software Developer</div>
+          <div>Quezon City, Philippines</div>
         </div>
-        <div className="anim-fade-up mx-auto mt-4 max-w-5xl sm:mt-6" style={at(1380)}>
-          <FeaturedBy />
+        <div className="anim-fade-up hidden text-right sm:block" style={at(1380)}>
+          <div className="text-ink">PH100 2026</div>
+          <div>Brightest Minds Under 30</div>
+          <div className="mt-2 inline-flex items-center gap-2 text-ink/50">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ink/70" />
+            </span>
+            Scroll
+          </div>
         </div>
       </motion.div>
     </section>

@@ -36,7 +36,6 @@ const urls = [
   { loc: "/writing", priority: "0.8" },
   { loc: "/work-with-me", priority: "0.9" },
   { loc: "/faq", priority: "0.7" },
-  { loc: "/press-kit", priority: "0.6" },
   ...answers.map((loc) => ({ loc, priority: "0.7" })),
   ...projects.map((p) => ({ loc: `/work/${p.slug}`, priority: "0.7" })),
   ...articles.map((a) => ({ loc: `/writing/${a.slug}`, priority: "0.6", lastmod: a.date, image: a.cover ? [a.cover, a.title] : undefined })),

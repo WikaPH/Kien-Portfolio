@@ -5,7 +5,6 @@
  */
 import { answers, type Answer } from "@/data/answers";
 import { mediaFor, projects, type Project } from "@/data/projects";
-import { BIONOTE, SHORT_BIO } from "@/data/profile";
 import { articles, type ArticleMeta } from "@/data/writing";
 import { ABOUT_FAQS, HIRING_FAQS, OFFERS } from "@/data/services";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
@@ -96,15 +95,6 @@ export const PAGES = {
       },
     ],
     text: [...HIRING_FAQS, ...ABOUT_FAQS].map((f) => ({ h: f.q, p: [f.a] })),
-  },
-  pressKit: {
-    title: "Press kit | Kien Serapio, Founder & CEO of Wika PH",
-    description: "Bios, photos, facts, talk topics and press coverage of Kien Serapio, for journalists and event hosts.",
-    path: "/press-kit",
-    text: [
-      { h: "Short bio", p: [SHORT_BIO] },
-      { h: "Long bio", p: [BIONOTE] },
-    ],
   },
 } satisfies Record<string, PageMeta>;
 

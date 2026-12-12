@@ -29,8 +29,6 @@ import {
   IconTerminal2,
   type Icon,
 } from "@tabler/icons-react";
-import Cta from "@/components/kit/Cta";
-import { openCv } from "@/components/CvModal";
 import { BIONOTE, experiences, FULL_NAME, SKILLS, type Experience } from "@/data/profile";
 import { extras } from "@/data/projects";
 import { PAGES } from "@/lib/page-meta";
@@ -250,13 +248,6 @@ const About = () => {
 
         <Reveal className="mt-16 border-t border-ink/10 pt-6 text-sm leading-relaxed text-ink/45">
           <span className="text-ink/60">Community:</span> {COMMUNITY.join(" · ")}
-        </Reveal>
-
-        <Reveal className="mt-16 flex flex-wrap gap-3">
-          <Cta to="/work-with-me">Work with me</Cta>
-          <Cta onClick={openCv} variant="secondary">
-            View resume
-          </Cta>
         </Reveal>
       </section>
     </main>

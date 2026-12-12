@@ -270,7 +270,6 @@ const Events = () => {
       </section>
 
       {/* Invite (last, as the closing call to action) */}
-      <div id="invite" className="scroll-mt-24" />
       <Reveal className="mt-28">
         <div className="grid gap-10 rounded-[2rem] bg-ink p-6 text-white sm:p-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
