@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/achievements", "destination": "/awards", "permanent": true },
+    { "source": "/speaking", "destination": "/events", "permanent": true },
+    { "source": "/projects", "destination": "/work", "permanent": true }
+  ]
+}

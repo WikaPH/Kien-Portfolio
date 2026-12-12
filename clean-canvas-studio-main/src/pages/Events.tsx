@@ -23,6 +23,7 @@ import { openCv } from "@/components/CvModal";
 import { EMAIL } from "@/data/profile";
 import { extras } from "@/data/projects";
 import { press, SPEAKING_TOPICS, talks, type Press, type Talk, type TalkKind } from "@/data/recognition";
+import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 
 const FILTERS: ("All" | TalkKind)[] = ["All", "Speaker", "Judge", "Organizer"];
@@ -191,12 +192,7 @@ const Events = () => {
 
   return (
     <main className="relative z-10 mx-auto max-w-7xl px-6 pb-40 pt-32 sm:px-10 sm:pt-40">
-      <Seo
-        title="Speaking & Events — Kien Serapio"
-        description="Talks, hackathon judging and events by Kien Serapio, Founder & CEO of Wika PH: AI, Philippine languages, and building products as a young founder. Invite him to speak."
-        path="/events"
-        jsonLd={JSON_LD}
-      />
+      <Seo {...PAGES.events} jsonLd={JSON_LD} />
 
       <SectionHead
         as="h1"

@@ -19,6 +19,7 @@ import Cta from "@/components/kit/Cta";
 import { CometCard } from "@/components/ui/comet-card";
 import { extras } from "@/data/projects";
 import { awards, type Award } from "@/data/recognition";
+import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -198,12 +199,7 @@ const STATS: { value: number; label: string; Glyph: Icon }[] = [
 
 const Awards = () => (
   <main className="relative z-10 pb-40 pt-24 sm:pt-28">
-    <Seo
-      title="Awards — Kien Serapio"
-      description="Awards and recognition of Kien Serapio: StellarPH PH100 Brightest Minds Under 30, 1st Runner-Up at Developer Camp Manila 2026, 1st Place at Founders Live Manila and Silver at StartUp QC 2026."
-      path="/awards"
-      jsonLd={JSON_LD}
-    />
+    <Seo {...PAGES.awards} jsonLd={JSON_LD} />
 
     {/* Hero: on the page's own background, laurels and gold rule kept */}
     <section className="relative text-ink">

@@ -4,6 +4,7 @@ import { ArticleCard } from "@/components/kit/ArticleCard";
 import { Reveal } from "@/components/fx/Reveal";
 import { articles } from "@/data/writing";
 import { LINKS } from "@/data/profile";
+import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 
 const JSON_LD = {
@@ -28,12 +29,7 @@ const Writing = () => {
   const [first, ...rest] = articles;
   return (
     <main className="relative z-10 mx-auto max-w-[1400px] px-6 pb-40 pt-32 sm:px-10 md:pt-40">
-      <Seo
-        title="Writing — Kien Serapio"
-        description="Essays by Kien Serapio on AI, software craft, startups and building products for the Philippines."
-        path="/writing"
-        jsonLd={JSON_LD}
-      />
+      <Seo {...PAGES.writing} jsonLd={JSON_LD} />
       <SectionHead
         as="h1"
         eyebrow="Writing"

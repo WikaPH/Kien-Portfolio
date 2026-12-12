@@ -33,6 +33,7 @@ import Cta from "@/components/kit/Cta";
 import { openCv } from "@/components/CvModal";
 import { BIONOTE, EMAIL, experiences, FULL_NAME, SKILLS, type Experience } from "@/data/profile";
 import { extras } from "@/data/projects";
+import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 
 const JSON_LD = {
@@ -158,13 +159,7 @@ const About = () => {
 
   return (
     <main className="relative z-10 pb-40 pt-32 sm:pt-40">
-      <Seo
-        title="About — Kien Serapio"
-        description="Kien Leriss R. Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI Engineer & Software Developer from Quezon City, Philippines."
-        path="/about"
-        type="profile"
-        jsonLd={JSON_LD}
-      />
+      <Seo {...PAGES.about} jsonLd={JSON_LD} />
 
       {/* Hero */}
       <section className="mx-auto grid max-w-7xl items-end gap-12 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">

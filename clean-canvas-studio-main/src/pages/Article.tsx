@@ -6,6 +6,7 @@ import Seo from "@/components/Seo";
 import { Reveal } from "@/components/fx/Reveal";
 import { ArticleCard } from "@/components/kit/ArticleCard";
 import { articleBySlug, articles, formatDate, loadArticle } from "@/data/writing";
+import { articleMeta } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 import NotFound from "./NotFound";
 
@@ -62,12 +63,7 @@ const Article = () => {
   return (
     <main className="relative z-10 pb-40 pt-32 md:pt-40">
       <Seo
-        title={`${meta.title} — Kien Serapio`}
-        description={meta.description}
-        path={`/writing/${slug}`}
-        type="article"
-        image={meta.cover ? `${SITE_URL}${meta.cover}` : undefined}
-        imageAlt={meta.coverAlt}
+        {...articleMeta(meta)}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",

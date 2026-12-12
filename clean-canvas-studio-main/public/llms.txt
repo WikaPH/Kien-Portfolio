@@ -2,13 +2,13 @@
 
 > Kien Leriss R. Serapio is the Founder and Chief Executive Officer of Wika PH, a Philippine EdTech startup dedicated to preserving and teaching regional Filipino languages. He is recognized among StellarPH's PH100 Brightest Minds Under 30 (2026). He works professionally as a software developer and AI engineer, specializing in automated workflows, offline and on-device AI, and enterprise systems. Based in Quezon City, Metro Manila, Philippines; works with teams in the Philippines, the United States, Canada, Australia and Singapore.
 
-- Website: https://kienserapio.com
+- Website: https://www.kienserapio.com
 - LinkedIn: https://www.linkedin.com/in/kienserapio
 - GitHub: https://github.com/kienserapio
 - Facebook: https://www.facebook.com/kienserapio28
 - Medium: https://medium.com/@kienserapio
 - Email: kienleriss28@gmail.com
-- Resume (PDF): https://kienserapio.com/Kien-Serapio-Resume-2026.pdf
+- Resume (PDF): https://www.kienserapio.com/Kien-Serapio-Resume-2026.pdf
 
 ## Wika PH (founder & CEO, Mar 2026 – present)
 
@@ -32,9 +32,9 @@ First month on the App Store (September 1–30, 2026; source: https://www.wikaph
 - **Digital and Social Media Operations Intern, Globe Telecom** (Apr 2025 – Jul 2025).
 - **Junior Graphic Designer, Widustalk Academy** (Feb 2023 – Aug 2023).
 
-## Selected work (https://kienserapio.com/work)
+## Selected work (https://www.kienserapio.com/work)
 
-- **Wika PH** — React Native, Expo, Supabase, Cartesia. https://kienserapio.com/work/wika-ph
+- **Wika PH** — React Native, Expo, Supabase, Cartesia. https://www.kienserapio.com/work/wika-ph
 - **Dialecto** — an offline AI tutor that speaks six Philippine languages (Tagalog, Cebuano, Bikol, Kapampangan, Ilocano, Hiligaynon), grounded in 89,050 dictionary entries and 24,963 example sentences; Google Gemma runs on-device (Ollama or WebGPU). https://github.com/kienserapio/Dialecto
 - **ATLAS by Equilife Medical** — Next.js, Supabase, pgvector, PWA. Operations platform replacing spreadsheets and paper slips for ICU equipment rentals to ~50 hospitals; 207,614 records migrated.
 - **EverythingOS** — AI-native company suite (booking, CRM, websites, design, payments). The AI composes layouts from real templates and brand assets rather than generating images. https://everythingos-landing.vercel.app
@@ -44,7 +44,7 @@ First month on the App Store (September 1–30, 2026; source: https://www.wikaph
 - Client work: **KPVE** (https://kpve.com), **KAP Group**, **SDA Rentals**, **Doc On Call**, **Rare Gem Exchange**, **ByTheWay**
 - **Superkick** (1,439 matches indexed), **DEVCON+** (https://devcon.plus), **Eclipse** (Global Game Jam 2026)
 
-## Awards (https://kienserapio.com/awards)
+## Awards (https://www.kienserapio.com/awards)
 
 - PH100 Brightest Minds Under 30 — StellarPH, 2026
 - 1st Runner-Up — Developer Camp Manila 2026 (Wika PH)
@@ -54,7 +54,7 @@ First month on the App Store (September 1–30, 2026; source: https://www.wikaph
 - Champion — Aral Arcade Game Jam 2025; Champion — YWCA Philippines logo contest 2025
 - NCR Finalist, Top 4 — Packethacks 2024; Bronze — StartUp QC 2024
 
-## Speaking and events (https://kienserapio.com/events)
+## Speaking and events (https://www.kienserapio.com/events)
 
 - Panel Speaker — "AI: Handa na ba tayo?", DEVCON Manila, Oct 2026
 - Resource Speaker — Batangas State University CatalyCSt, 2026
@@ -77,9 +77,9 @@ First month on the App Store (September 1–30, 2026; source: https://www.wikaph
 
 ## Pages
 
-- [Home](https://kienserapio.com/)
-- [About](https://kienserapio.com/about)
-- [Work](https://kienserapio.com/work)
-- [Events & speaking](https://kienserapio.com/events)
-- [Awards](https://kienserapio.com/awards)
-- [Writing](https://kienserapio.com/writing)
+- [Home](https://www.kienserapio.com/)
+- [About](https://www.kienserapio.com/about)
+- [Work](https://www.kienserapio.com/work)
+- [Events & speaking](https://www.kienserapio.com/events)
+- [Awards](https://www.kienserapio.com/awards)
+- [Writing](https://www.kienserapio.com/writing)
