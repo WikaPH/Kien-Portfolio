@@ -13,10 +13,7 @@ export const RESULTS: Result[] = [
 export const CLIENT_WORK: { slug: string; built: string }[] = [
   { slug: "kpve", built: "An Australian venture studio’s website, with the CRM, invoices and client portal behind it." },
   { slug: "kap-group", built: "A website, staff admin and iOS investor app for an Australian property investment firm." },
-  { slug: "doc-on-call", built: "A patient app, clinic dashboard and AI receptionist for an Australian health group." },
   { slug: "sda-rentals", built: "Disability housing rentals in Australia, from application to signature, in one app." },
-  { slug: "rare-gem", built: "A gemstone marketplace: landing site, backend and mobile app." },
-  { slug: "bytheway", built: "A marketplace of AI personas you can chat with and hear." },
 ];
 
 export const TEAMS: { company: string; logo: string; built: string }[] = [
@@ -25,11 +22,3 @@ export const TEAMS: { company: string; logo: string; built: string }[] = [
   { company: "Easybus PH", logo: "/logos/easybus.png", built: "Booking flows and websites for Ohayami Trans, DLTB Co. and Raymond." },
   { company: "Globe Telecom", logo: "/logos/globe.png", built: "Social cards and key visuals for GlobeICON and Globe of Good, seen by 300,000+ followers." },
 ];
-
-/** In progress, so it has no case study yet. */
-export const BUILDING_NOW = {
-  name: "Vignette",
-  text: "A writing desk for novelists, with an AI that reads your story and keeps track of its characters, places and scenes. It never changes your words.",
-  url: "https://vignette-ai-writing.vercel.app",
-  image: { src: "/work/vignette/home.webp", w: 1800, h: 1125, alt: "Vignette’s home screen, asking the writer to describe a story idea" },
-};

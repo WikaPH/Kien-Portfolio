@@ -2,17 +2,10 @@
  * The contact form's rules, shared by the form and the function that sends it (api/contact.ts).
  * Keep this file free of "@/" imports: Vercel compiles the function on its own and does not know that alias.
  */
-export const NEEDS = [
-  { id: "ai", label: "AI product" },
-  { id: "software", label: "Custom software" },
-  { id: "plan", label: "Help with the plan" },
-  { id: "talk", label: "Talk or workshop" },
-] as const;
+export type Inquiry = { subject: string; name: string; email: string; message: string; when: string };
+export type InquiryField = "email" | "message";
 
-export type Inquiry = { need: string; name: string; email: string; problem: string; when: string };
-export type InquiryField = "email" | "problem";
-
-const MAX = { name: 100, email: 200, problem: 5000, when: 200 };
+const MAX = { subject: 150, name: 100, email: 200, message: 5000, when: 200 };
 
 export const isEmail = (s: string) => s.length <= MAX.email && /^[^\s@<>"',;:()[\]\\]+@[^\s@<>"',;:()[\]\\]+\.[^\s@<>"',;:()[\]\\]{2,}$/.test(s);
 
@@ -21,16 +14,13 @@ export const cleanInquiry = (raw: unknown): Inquiry => {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const text = (k: keyof typeof MAX) => (typeof r[k] === "string" ? (r[k] as string) : "").trim().slice(0, MAX[k]);
   const line = (k: keyof typeof MAX) => text(k).replace(/\s+/g, " ");
-  return { need: NEEDS.find((n) => n.id === r.need)?.id ?? "ai", name: line("name"), email: text("email"), problem: text("problem"), when: line("when") };
+  return { subject: line("subject"), name: line("name"), email: text("email"), message: text("message"), when: line("when") };
 };
 
 /** The first field that needs fixing, or null when it can be sent. */
-export const inquiryProblem = (i: Inquiry): InquiryField | null => (!i.problem ? "problem" : !isEmail(i.email) ? "email" : null);
+export const inquiryProblem = (i: Inquiry): InquiryField | null => (!i.message ? "message" : !isEmail(i.email) ? "email" : null);
 
-export const inquiryMail = (i: Inquiry) => {
-  const label = NEEDS.find((n) => n.id === i.need)!.label;
-  return {
-    subject: `${label}: ${i.name || i.email || "new inquiry"}`,
-    text: `${i.problem}\n\n${i.when ? `When: ${i.when}\n` : ""}From: ${[i.name, i.email].filter(Boolean).join(", ")}`,
-  };
-};
+export const inquiryMail = (i: Inquiry) => ({
+  subject: i.subject || `New message from ${i.name || i.email || "your website"}`,
+  text: `${i.message}\n\n${i.when ? `When: ${i.when}\n` : ""}From: ${[i.name, i.email].filter(Boolean).join(", ")}`,
+});

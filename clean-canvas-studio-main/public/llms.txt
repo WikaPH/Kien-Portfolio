@@ -51,7 +51,7 @@ Totals from launch (September 1, 2026) to November 30, 2026:
 - **OneTUP** — a better TUP website and student super-app; 10 modules, 12 grounded AI features, 557 tests. https://onetup-app.vercel.app
 - **Wika HQ** — internal workspace for the Wika PH team: 33 tools, an AI assistant and an MCP server.
 - **DEVCON Agent Kit**, **LogMark AI** (Gemini), **WarmApp** (YOLOv8-pose), **Moni** (YOLOv8)
-- **Vignette** — in progress: a writing desk for novelists, with an AI that reads the story and keeps track of characters, places and scenes. https://vignette-ai-writing.vercel.app
+- **Vignette** — in development: a writing app for fiction that reads each scene and builds the cast, portraits, painted scenes, map and timeline beside the page. It never edits the author's words. https://vignette-landing.vercel.app
 - Client work: **KPVE** (https://kpve.com), **KAP Group**, **SDA Rentals**, **Doc On Call**, **Rare Gem Exchange**, **ByTheWay**
 - **Superkick** (1,439 matches indexed), **DEVCON+** (https://devcon.plus), **Eclipse** (Global Game Jam 2026)
 

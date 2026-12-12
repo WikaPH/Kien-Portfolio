@@ -1,6 +1,6 @@
 import { useSearchParams, Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRightIcon, ArrowUpRightIcon, CompassToolIcon, EnvelopeSimpleIcon, HammerIcon, LifebuoyIcon, LinkedinLogoIcon, type Icon } from "@phosphor-icons/react";
+import { ArrowRightIcon, CompassToolIcon, EnvelopeSimpleIcon, HammerIcon, LifebuoyIcon, LinkedinLogoIcon, type Icon } from "@phosphor-icons/react";
 import Seo from "@/components/Seo";
 import InquiryForm from "@/components/InquiryForm";
 import { CountUp } from "@/components/fx/CountUp";
@@ -11,7 +11,7 @@ import Faqs from "@/components/kit/Faqs";
 import ProjectLogo from "@/components/kit/ProjectLogo";
 import SectionHead from "@/components/kit/SectionHead";
 import { answers } from "@/data/answers";
-import { BUILDING_NOW, CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
+import { CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
 import { EMAIL, LINKS } from "@/data/profile";
 import { mediaFor, projectBySlug } from "@/data/projects";
 import { BOOKING_URL, FAQ_GROUPS, OFFERS, STEPS, type Offer } from "@/data/services";
@@ -62,7 +62,7 @@ const Atlas = () => {
         <p className="mt-5 leading-relaxed text-ink/70">
           ATLAS, the platform that runs the whole company. I led its design and build: inventory, dispatch, maintenance and billing, working even when the internet drops.
         </p>
-        <dl className="mt-6 grid grid-cols-2 gap-6 border-t border-ink/10 pt-6 lg:mt-auto">
+        <dl className="mt-6 grid grid-cols-2 gap-6 border-t border-ink/10 pt-6 lg:mt-8">
           {[
             ["9,790", "assets tracked"],
             ["17", "departments on one system"],
@@ -112,7 +112,7 @@ const ContactPage = () => {
           </Reveal>
         </div>
         <Reveal delay={0.12}>
-          <InquiryForm need={params.get("need")} />
+          <InquiryForm subject={params.get("subject")} />
         </Reveal>
       </div>
 
@@ -188,37 +188,6 @@ const ContactPage = () => {
           <Cta to="/work" variant="secondary">
             See All My Work
           </Cta>
-        </Reveal>
-      </section>
-
-      <section aria-labelledby="now" className="mt-28">
-        <Reveal>
-          <a href={BUILDING_NOW.url} target="_blank" rel="noreferrer" data-sfx="tap" data-sfx-hover="hoverImage" className={`no-scale group liquid-glass grid overflow-hidden rounded-[1.5rem] lg:grid-cols-[1fr_1.25fr] ${FOCUS}`}>
-            <div className="order-2 flex flex-col p-6 sm:p-8 lg:order-1">
-              <p className="flex items-center gap-2 text-sm font-medium text-ink/70">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full border border-ink" /> Building now
-              </p>
-              <h2 id="now" className="mt-4 font-hn text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
-                {BUILDING_NOW.name}
-              </h2>
-              <p className="mt-4 max-w-[44ch] leading-relaxed text-ink/70">{BUILDING_NOW.text}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-medium text-ink lg:mt-auto lg:pt-8">
-                Try Vignette
-                <ArrowUpRightIcon size={17} aria-hidden className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-            </div>
-            <div className="order-1 overflow-hidden border-b border-ink/10 lg:order-2 lg:border-b-0 lg:border-l">
-              <img
-                src={BUILDING_NOW.image.src}
-                alt={BUILDING_NOW.image.alt}
-                width={BUILDING_NOW.image.w}
-                height={BUILDING_NOW.image.h}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-              />
-            </div>
-          </a>
         </Reveal>
       </section>
 

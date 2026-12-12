@@ -165,7 +165,7 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "See Past Events", to: "/events" },
-    cta: { label: "Invite Me To Speak", to: "/contact?need=talk" },
+    cta: { label: "Invite Me To Speak", to: "/contact?subject=Speaking%20invitation" },
   },
 ];
 

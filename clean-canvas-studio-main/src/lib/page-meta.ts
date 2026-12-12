@@ -4,7 +4,7 @@
  * title and canonical before any JavaScript runs. A route missing here has no file and returns 404.
  */
 import { answers, type Answer } from "@/data/answers";
-import { BUILDING_NOW, CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
+import { CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
 import { mediaFor, projectBySlug, projects, type Project } from "@/data/projects";
 import { articles, type ArticleMeta } from "@/data/writing";
 import { ALL_FAQS, OFFERS } from "@/data/services";
@@ -101,7 +101,6 @@ export const PAGES = {
         h: "Companies I’ve worked with, and what I built for them",
         p: [...CLIENT_WORK.map((c) => `${projectBySlug(c.slug)!.name}: ${c.built}`), ...TEAMS.map((t) => `${t.company}: ${t.built}`)],
       },
-      { h: `Building now: ${BUILDING_NOW.name}`, p: [BUILDING_NOW.text] },
       ...OFFERS.map((o) => ({ h: o.name, p: [o.blurb, ...o.gets] })),
       ...ALL_FAQS.map((f) => ({ h: f.q, p: f.help ? [f.a, `How I can help: ${f.help}`] : [f.a] })),
     ],

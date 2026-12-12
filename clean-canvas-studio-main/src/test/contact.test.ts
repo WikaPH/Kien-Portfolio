@@ -5,7 +5,7 @@ const sendMail = vi.fn();
 const createTransport = vi.fn(() => ({ sendMail, close: () => {} }));
 vi.mock("nodemailer", () => ({ default: { createTransport } }));
 
-const good = { need: "software", name: "Ana", email: "ana@example.com", problem: "Receipts take hours.", when: "March" };
+const good = { subject: "Our receipts", name: "Ana", email: "ana@example.com", message: "Receipts take hours.", when: "March" };
 const load = async (env = true) => {
   vi.resetModules();
   vi.unstubAllEnvs();
@@ -26,22 +26,22 @@ describe("contact form", () => {
     const res = await (await load())(post(good));
     expect(res.status).toBe(200);
     const mail = sendMail.mock.calls[0][0];
-    expect(mail).toMatchObject({ to: EMAIL, replyTo: { name: "Ana", address: "ana@example.com" }, subject: "Custom software: Ana" });
+    expect(mail).toMatchObject({ to: EMAIL, replyTo: { name: "Ana", address: "ana@example.com" }, subject: "Our receipts" });
     expect(mail.text).toBe("Receipts take hours.\n\nWhen: March\nFrom: Ana, ana@example.com");
     expect(createTransport.mock.calls[0]).toMatchObject([{ auth: { pass: "abcd" }, requireTLS: true }]);
   });
 
   it("keeps line breaks out of the subject and the reply address", async () => {
     const send = await load();
-    await send(post({ ...good, name: "Ana\r\nBcc: x@example.com" }));
+    await send(post({ ...good, subject: "Hi\r\nBcc: x@example.com" }));
     expect(sendMail.mock.calls[0][0].subject).not.toMatch(/[\r\n]/);
     expect((await send(post({ ...good, email: "a@example.com\nBcc: x@example.com" }))).status).toBe(422);
     expect((await send(post({ ...good, email: "a@example.com, b@example.com" }))).status).toBe(422);
   });
 
   it("names the field that is missing", async () => {
-    const res = await (await load())(post({ ...good, problem: "  " }));
-    expect([res.status, (await res.json()).field]).toEqual([422, "problem"]);
+    const res = await (await load())(post({ ...good, message: "  " }));
+    expect([res.status, (await res.json()).field]).toEqual([422, "message"]);
   });
 
   it("drops bots without telling them, and refuses other sites and broken requests", async () => {
@@ -50,7 +50,7 @@ describe("contact form", () => {
     expect((await send(post(good, { origin: "https://evil.test" }))).status).toBe(403);
     expect((await send(post("{"))).status).toBe(400);
     expect((await send(post("null"))).status).toBe(422);
-    expect((await send(post({ ...good, problem: "x".repeat(30_000) }))).status).toBe(413);
+    expect((await send(post({ ...good, message: "x".repeat(30_000) }))).status).toBe(413);
     expect((await send(new Request("https://site.test/api/contact"))).status).toBe(405);
     expect(sendMail).not.toHaveBeenCalled();
   });

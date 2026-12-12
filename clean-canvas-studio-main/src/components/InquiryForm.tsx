@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { motion } from "motion/react";
 import { CheckIcon, CircleNotchIcon, PaperPlaneTiltIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import Cta from "@/components/kit/Cta";
 import { EMAIL } from "@/data/profile";
-import { NEEDS, cleanInquiry, inquiryMail, inquiryProblem, type InquiryField } from "@/lib/inquiry";
+import { cleanInquiry, inquiryMail, inquiryProblem, type InquiryField } from "@/lib/inquiry";
 import { scrollToId } from "@/lib/lenis";
 import { sfx } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -13,13 +12,13 @@ const FIELD =
 const LABEL = "text-sm font-medium text-ink";
 
 const ERROR: Record<InquiryField, string> = {
-  problem: "Write a line or two here first.",
+  message: "Write a line or two here first.",
   email: "Enter an email I can reply to.",
 };
 
 /** Sends to api/contact.ts, which emails Kien. If that fails, the same message is ready to send by hand. */
-const InquiryForm = ({ need: initial }: { need?: string | null }) => {
-  const [form, setForm] = useState({ need: NEEDS.find((n) => n.id === initial)?.id ?? "ai", name: "", email: "", problem: "", when: "", leave_blank: "" });
+const InquiryForm = ({ subject }: { subject?: string | null }) => {
+  const [form, setForm] = useState({ subject: subject ?? "", name: "", email: "", message: "", when: "", leave_blank: "" });
   const [bad, setBad] = useState<InquiryField | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const done = useRef<HTMLHeadingElement>(null);
@@ -77,7 +76,7 @@ const InquiryForm = ({ need: initial }: { need?: string | null }) => {
           className="mt-6"
           variant="secondary"
           onClick={() => {
-            setForm((f) => ({ ...f, problem: "", when: "" }));
+            setForm((f) => ({ ...f, subject: "", message: "", when: "" }));
             setState("idle");
           }}
         >
@@ -97,43 +96,29 @@ const InquiryForm = ({ need: initial }: { need?: string | null }) => {
 
   return (
     <form onSubmit={submit} noValidate aria-label="Contact Kien" className="liquid-glass flex flex-col gap-6 rounded-[1.5rem] p-5 sm:p-8">
-      <fieldset>
-        <legend className={LABEL}>What do you need?</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {NEEDS.map((n) => (
-            <label
-              key={n.id}
-              className={cn(
-                "relative flex min-h-11 cursor-pointer select-none items-center rounded-full border px-4 text-sm transition-[color,border-color,transform] duration-200 active:scale-[0.97] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/60 has-[:focus-visible]:ring-offset-2",
-                form.need === n.id ? "border-transparent text-white" : "border-ink/20 bg-white/70 text-ink hover:border-ink/50",
-              )}
-            >
-              <input type="radio" name="need" value={n.id} checked={form.need === n.id} onChange={set("need")} className="sr-only" data-sfx="tap" />
-              {form.need === n.id && (
-                <motion.span layoutId="need-pill" className="absolute -inset-px rounded-full bg-ink" transition={{ type: "spring", bounce: 0.2, visualDuration: 0.35 }} />
-              )}
-              <span className="relative font-medium">{n.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div>
+        <label htmlFor="inquiry-subject" className={LABEL}>
+          Subject
+        </label>
+        <input id="inquiry-subject" maxLength={150} value={form.subject} onChange={set("subject")} placeholder="A new app for our team" className={FIELD} />
+      </div>
 
       <div>
-        <label htmlFor="inquiry-problem" className={LABEL}>
-          {form.need === "talk" ? "Tell me about the event" : "What problem should it solve?"}
+        <label htmlFor="inquiry-message" className={LABEL}>
+          Message
         </label>
         <textarea
-          id="inquiry-problem"
+          id="inquiry-message"
           rows={4}
           required
           maxLength={5000}
-          value={form.problem}
-          {...invalid("problem")}
-          onChange={set("problem")}
-          placeholder={form.need === "talk" ? "The audience, the topic and the place" : "Who does the work today, and what slows them down"}
+          value={form.message}
+          {...invalid("message")}
+          onChange={set("message")}
+          placeholder="What you need, and what slows you down today"
           className={cn(FIELD, "resize-y leading-relaxed")}
         />
-        {error("problem")}
+        {error("message")}
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">

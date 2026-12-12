@@ -399,7 +399,7 @@ const Work = () => (
       <SectionHead
         eyebrow="Impact"
         title="Every person, team and company I’ve impacted."
-        lede="Six products I’m proudest of: who they’re for, what changed, and the numbers that prove it."
+        lede="Six products I’m proudest of: who they’re for, what they do, and the numbers behind them."
       />
     </div>
 

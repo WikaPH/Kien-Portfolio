@@ -251,7 +251,7 @@
       },
       {
         "src": "/work/onetup/03-campus-tour.webp",
-        "alt": "OneTUP 360\u00b0 campus tour at the College of Architecture and Fine Arts, with room finder and building picker",
+        "alt": "OneTUP 360° campus tour at the College of Architecture and Fine Arts, with room finder and building picker",
         "kind": "desktop",
         "w": 1280,
         "h": 800
@@ -718,9 +718,27 @@
       "h": 875
     },
     "press": {
-      "gma-saksi": { "src": "/press/gma-saksi.webp", "alt": "Wika PH on GMA Saksi", "kind": "poster", "w": 1280, "h": 720 },
-      "one-ph": { "src": "/press/one-ph.webp", "alt": "Wika PH on One PH Specials", "kind": "poster", "w": 1280, "h": 720 },
-      "manila-times": { "src": "/press/manila-times.webp", "alt": "Wika PH in The Manila Times Campus Press", "kind": "poster", "w": 1200, "h": 564 },
+      "gma-saksi": {
+        "src": "/press/gma-saksi.webp",
+        "alt": "Wika PH on GMA Saksi",
+        "kind": "poster",
+        "w": 1280,
+        "h": 720
+      },
+      "one-ph": {
+        "src": "/press/one-ph.webp",
+        "alt": "Wika PH on One PH Specials",
+        "kind": "poster",
+        "w": 1280,
+        "h": 720
+      },
+      "manila-times": {
+        "src": "/press/manila-times.webp",
+        "alt": "Wika PH in The Manila Times Campus Press",
+        "kind": "poster",
+        "w": 1200,
+        "h": 564
+      },
       "frequency-news": {
         "src": "/press/frequency-news.webp",
         "alt": "Kien Serapio presenting the 'Meet Wika PH' team slide at the Wika launch event, as featured by Frequency News",
@@ -802,7 +820,7 @@
       },
       "jru": {
         "src": "/events/jru.webp",
-        "alt": "Kien Serapio speaking at the AI Am Ready seminar in a Jos\u00e9 Rizal University computer lab",
+        "alt": "Kien Serapio speaking at the AI Am Ready seminar in a José Rizal University computer lab",
         "kind": "poster",
         "w": 1600,
         "h": 900
@@ -865,7 +883,7 @@
       },
       "pup-unlock": {
         "src": "/events/pup-unlock.webp",
-        "alt": "Unlock() speaker card for Kien Leriss R. Serapio, PUP The Programmers\u2019 Guild",
+        "alt": "Unlock() speaker card for Kien Leriss R. Serapio, PUP The Programmers’ Guild",
         "kind": "poster",
         "w": 1600,
         "h": 1600
@@ -947,5 +965,60 @@
     ],
     "logo": "/work/devcon-agent-kit/logo.webp",
     "cover": "/work/devcon-agent-kit/cover.webp"
+  },
+  "vignette": {
+    "cover": "/work/vignette/cover.webp",
+    "images": [
+      {
+        "src": "/work/vignette/01-writing-desk.webp",
+        "alt": "The Vignette writing page: the manuscript in the middle, the scene it describes painted beside it",
+        "kind": "desktop",
+        "w": 1800,
+        "h": 1125
+      },
+      {
+        "src": "/work/vignette/02-cast.webp",
+        "alt": "The cast panel, with a portrait of each character in the story",
+        "kind": "desktop",
+        "w": 1800,
+        "h": 1125
+      },
+      {
+        "src": "/work/vignette/03-scene.webp",
+        "alt": "A painted scene at full size: three characters meeting in a ruined chapel",
+        "kind": "desktop",
+        "w": 1800,
+        "h": 1125
+      },
+      {
+        "src": "/work/vignette/04-gallery.webp",
+        "alt": "The gallery of painted scenes, grouped by chapter",
+        "kind": "desktop",
+        "w": 1800,
+        "h": 1125
+      },
+      {
+        "src": "/work/vignette/05-map.webp",
+        "alt": "The story map, showing which place each character is in",
+        "kind": "desktop",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/work/vignette/06-timeline.webp",
+        "alt": "The story timeline, with what happens in the current scene",
+        "kind": "desktop",
+        "w": 1800,
+        "h": 1125
+      },
+      {
+        "src": "/work/vignette/07-home.webp",
+        "alt": "The Vignette home screen, asking what you will write",
+        "kind": "desktop",
+        "w": 1800,
+        "h": 1125
+      }
+    ],
+    "logo": "/work/vignette/logo.webp"
   }
 }
