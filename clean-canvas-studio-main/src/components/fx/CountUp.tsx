@@ -54,7 +54,9 @@ export const CountUp = ({
 
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ""}`} aria-label={final}>
-      {reduce ? final : `${prefix}${fmt(0, decimals)}${suffix}`}
+      {/* Real value in the DOM so crawlers and AI engines read it; the
+          roll-up animation overwrites it from 0 once scrolled into view. */}
+      {final}
     </span>
   );
 };
