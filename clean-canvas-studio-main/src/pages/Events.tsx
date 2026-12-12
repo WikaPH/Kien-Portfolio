@@ -279,7 +279,7 @@ const Events = () => {
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Cta href={SPEAK_MAILTO} variant="secondary">
-                Invite me to speak
+                Invite Me To Speak
               </Cta>
               <button
                 type="button"
@@ -288,7 +288,7 @@ const Events = () => {
                 data-sfx="tap"
                 className="no-scale rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
               >
-                View resume
+                View Resume
               </button>
             </div>
           </div>

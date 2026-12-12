@@ -1,21 +1,25 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { HandshakeIcon } from "@phosphor-icons/react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal, SplitWords } from "@/components/fx/Reveal";
 import { Cta } from "@/components/kit/Cta";
 import { openCv } from "@/components/CvModal";
 import { EMAIL, LINKS } from "@/data/profile";
-import { sfx } from "@/lib/sound";
 
 const ELSEWHERE = [
+  ["Email", `mailto:${EMAIL}`],
   ["LinkedIn", LINKS.linkedin],
   ["GitHub", LINKS.github],
   ["Facebook", LINKS.facebook],
   ["Medium", LINKS.medium],
+  ["X", LINKS.x],
+  ["TikTok", LINKS.tiktok],
+  ["Instagram", LINKS.instagram],
   ["Wika PH", LINKS.wika],
 ] as const;
 
 const PAGES = [
+  ["Contact", "/contact"],
   ["About", "/about"],
   ["Work", "/work"],
   ["Events & speaking", "/events"],
@@ -24,19 +28,6 @@ const PAGES = [
 ] as const;
 
 const Contact = () => {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      sfx("success");
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
-
   return (
     <footer id="contact" className="relative z-10 overflow-hidden pb-36 pt-24 md:pb-40 md:pt-36">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
@@ -46,15 +37,11 @@ const Contact = () => {
         />
 
         <Reveal className="mt-12 flex flex-wrap items-center gap-3" delay={0.15}>
-          <Cta onClick={copy} aria-label={`Copy ${EMAIL}`}>
-            {copied ? <Check size={17} strokeWidth={1.8} /> : <Copy size={17} strokeWidth={1.8} />}
-            {copied ? "Copied" : EMAIL}
+          <Cta to="/contact">
+            <HandshakeIcon size={18} aria-hidden /> Work with Me
           </Cta>
           <Cta onClick={openCv} variant="secondary">
-            View resume
-          </Cta>
-          <Cta to="/events" variant="secondary">
-            Invite me to speak
+            View Resume
           </Cta>
         </Reveal>
 

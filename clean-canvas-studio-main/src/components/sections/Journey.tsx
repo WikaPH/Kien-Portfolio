@@ -45,7 +45,7 @@ const Journey = () => (
     <Timeline data={experiences.slice(0, 6).map((e) => ({ title: e.date, content: <ExperienceEntry e={e} /> }))} />
     <div className="mx-auto mt-4 flex max-w-[1400px] px-6 sm:px-10">
       <Cta to="/about" variant="secondary">
-        Full story
+        Full Story
       </Cta>
     </div>
   </section>

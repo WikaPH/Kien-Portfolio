@@ -231,12 +231,12 @@ const Project = () => {
         <Reveal delay={0.22} className="mt-8 flex flex-wrap items-center gap-3">
           {p.url && p.status !== "Internal" && (
             <Cta href={p.url}>
-              Visit {p.urlLabel ?? "site"} <ArrowUpRight className="h-4 w-4" />
+              Visit {p.urlLabel ?? "Site"} <ArrowUpRight className="h-4 w-4" />
             </Cta>
           )}
           {p.repo && (
             <Cta href={p.repo} variant="secondary">
-              View code
+              View Code
             </Cta>
           )}
           {p.status === "Internal" && (

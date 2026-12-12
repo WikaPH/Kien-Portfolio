@@ -12,8 +12,28 @@ const swap = (html: string, re: RegExp, to: string) => {
 const meta = (html: string, attr: "name" | "property", key: string, value: string) =>
   swap(html, new RegExp(`<meta\\s+${attr}="${key}"\\s+content="[^"]*"\\s*/?>`), `<meta ${attr}="${key}" content="${esc(value)}" />`);
 
-const body = (html: string, title: string, description: string) =>
-  swap(html, /<noscript>\s*<h1>[\s\S]*?<\/h1>/, `<noscript>\n      <h1>${esc(title)}</h1>\n      <p>${esc(description)}</p>`);
+/** Home / section / page, from the address itself. */
+const crumbs = (p: PageMeta) => {
+  const parts = p.path.split("/").filter(Boolean);
+  const name = (i: number) => (i === parts.length - 1 ? p.title.split(/ [|—] /)[0] : parts[i][0].toUpperCase() + parts[i].slice(1));
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      ...parts.map((_, i) => ({ "@type": "ListItem", position: i + 2, name: name(i), item: absoluteUrl(`/${parts.slice(0, i + 1).join("/")}`) })),
+    ],
+  };
+};
+
+/** `<` is escaped so page text can never close the script tag. */
+const ldTag = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+
+const textHtml = (t: NonNullable<PageMeta["text"]>) =>
+  t.map((s) => `\n      <h2>${esc(s.h)}</h2>${s.p.map((x) => `\n      <p>${esc(x)}</p>`).join("")}`).join("");
+
+const body = (html: string, title: string, description: string, text: PageMeta["text"] = []) =>
+  swap(html, /<noscript>\s*<h1>[\s\S]*?<\/h1>/, `<noscript>\n      <h1>${esc(title)}</h1>\n      <p>${esc(description)}</p>${textHtml(text)}`);
 
 /** index.html with this route's own head tags. */
 export const routeHtml = (template: string, p: PageMeta) => {
@@ -35,7 +55,9 @@ export const routeHtml = (template: string, p: PageMeta) => {
   h = meta(h, "name", "twitter:image:alt", alt);
   // The template states the size of the default share image only.
   if (image !== DEFAULT_OG_IMAGE) h = h.replace(/\s*<meta property="og:image:(?:width|height)" content="[^"]*"\s*\/?>/g, "");
-  return body(h, p.title, p.description);
+  const ld = [...(p.ld ?? []), ...(p.path === "/" ? [] : [crumbs(p)])];
+  if (ld.length) h = swap(h, /<\/head>/, `${ld.map(ldTag).join("\n    ")}\n  </head>`);
+  return body(h, p.title, p.description, p.text);
 };
 
 /** 404.html: Vercel serves it with status 404 and the app then draws its own not-found page. */

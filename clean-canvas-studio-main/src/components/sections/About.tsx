@@ -5,7 +5,7 @@ import { BIONOTE } from "@/data/profile";
 const KEY = [
   "Kien Leriss R. Serapio",
   "Founder and Chief Executive Officer of Wika PH",
-  "more than 2,000 learners in its first month",
+  "more than 3,900 learners in its first three months",
   "PH100 Brightest Minds Under 30",
   "software developer and AI engineer",
 ];

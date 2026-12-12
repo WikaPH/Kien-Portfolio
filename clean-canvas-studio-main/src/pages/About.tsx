@@ -29,9 +29,7 @@ import {
   IconTerminal2,
   type Icon,
 } from "@tabler/icons-react";
-import Cta from "@/components/kit/Cta";
-import { openCv } from "@/components/CvModal";
-import { BIONOTE, EMAIL, experiences, FULL_NAME, SKILLS, type Experience } from "@/data/profile";
+import { BIONOTE, experiences, FULL_NAME, SKILLS, type Experience } from "@/data/profile";
 import { extras } from "@/data/projects";
 import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
@@ -48,8 +46,9 @@ const JSON_LD = {
 const STORY = [
   "I started in design: brand assets and social cards for small brands and for Globe, then booking flows and websites for bus lines serving more than 5,000 commuters a month.",
   "Design pulled me into code. At DEVCON Philippines I built the design system and features for DEVCON+, the hub for its 11 chapters. At NMBLR AI Foundry I tested and evaluated Forge and built agent tooling that runs across Claude Code, Cursor and OpenCode.",
-  "In 2026 I founded Wika PH to teach the languages of the Philippines. In its first month on the App Store it welcomed more than 2,000 new learners, 39% of them outside the country. Dialecto, an offline tutor that speaks six Philippine languages, grew out of the same mission.",
+  "In 2026 I founded Wika PH to teach the languages of the Philippines. In its first three months it reached more than 3,900 learners, and half of the newest ones live outside the country. Dialecto, an offline tutor that speaks six Philippine languages, grew out of the same mission.",
   "I also lead engineering on systems that replace paper with software: ATLAS for Equilife Medical, and web and mobile products for teams in Australia and beyond.",
+  "I do this work professionally: I’m registered with the Philippine Bureau of Internal Revenue as a software developer, and most of my talks are about how to build with AI.",
 ];
 
 const COMMUNITY = [
@@ -249,13 +248,6 @@ const About = () => {
 
         <Reveal className="mt-16 border-t border-ink/10 pt-6 text-sm leading-relaxed text-ink/45">
           <span className="text-ink/60">Community:</span> {COMMUNITY.join(" · ")}
-        </Reveal>
-
-        <Reveal className="mt-16 flex flex-wrap gap-3">
-          <Cta onClick={openCv}>View resume</Cta>
-          <Cta href={`mailto:${EMAIL}`} variant="secondary">
-            Email me
-          </Cta>
         </Reveal>
       </section>
     </main>

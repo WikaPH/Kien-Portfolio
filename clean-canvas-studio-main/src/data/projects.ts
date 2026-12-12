@@ -56,12 +56,12 @@ export const projects: Project[] = [
     solution:
       "Wika PH teaches Tagalog, Cebuano, Ilocano, Hiligaynon and Asi through short lessons, quizzes, daily streaks and leagues, designed around Filipino culture instead of a generic template. Dialecto, its voice AI tutor, lets learners practise real conversations out loud. Five languages today, expanding to ten.",
     who:
-      "Learners across Luzon, Metro Manila, the Visayas and Mindanao, and the Filipino diaspora: 39% of learners are outside the Philippines, and 31% study to connect with family.",
+      "Learners across Luzon, Metro Manila, the Visayas and Mindanao, and the Filipino diaspora: half of new learners live outside the Philippines, and 36% study to connect with family.",
     impact: [
-      { value: 4790, label: "App Store downloads, first month" },
-      { value: 2038, label: "new learners in September" },
-      { value: 14356, label: "lessons completed" },
-      { value: 93.5, suffix: "%", label: "average quiz accuracy", decimals: 1 },
+      { value: 7600, label: "downloads, App Store and Google Play" },
+      { value: 3900, suffix: "+", label: "learners" },
+      { value: 41500, suffix: "+", label: "lessons completed" },
+      { value: 93.5, suffix: "%", label: "quiz accuracy in the best month", decimals: 1 },
     ],
     features: [
       "Seven-stage lessons, quizzes, XP, hearts and a shop",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     ],
     ai: "Dialecto pairs speech-to-text with Cartesia’s real-time voices so learners can hold a spoken conversation in a regional language and get corrected as they go.",
     stack: ["React Native", "Expo", "TypeScript", "Supabase", "Cartesia", "Groq", "Zustand", "TanStack Query"],
-    pull: "4,790 downloads and 2,038 new learners in its first month. 39% of them are outside the Philippines.",
+    pull: "7,600 downloads and more than 3,900 learners since September 2026. Half of new learners live outside the Philippines.",
   },
   {
     slug: "dialecto",
@@ -211,10 +211,44 @@ export const projects: Project[] = [
     pull: "Ten modules for 15,000 students, and an AI that interprets but never does the math.",
   },
   {
+    slug: "vignette",
+    name: "Vignette",
+    tagline: "A writing app for fiction that builds your story’s world beside the page.",
+    category: "Flagship",
+    role: "Builder",
+    period: "2026",
+    status: "In development",
+    device: "desktop",
+    url: "https://vignette-landing.vercel.app",
+    urlLabel: "vignette-landing.vercel.app",
+    problem:
+      "A long story is hard to hold in your head. What color was her scarf in chapter one? Who was in the room when the letter arrived? Writers end up keeping the answers in separate notes, away from the page.",
+    solution:
+      "You write on a clean page, and Vignette reads each scene as you go. It fills in the cast, portraits, painted scenes, a map of where everyone is and a timeline. Every detail links back to the sentence it came from, and it never edits your words.",
+    who: "Novelists, web serial writers and anyone writing fiction who wants to see their story while they write it.",
+    impact: [
+      { value: 7, label: "art styles for portraits and scenes" },
+      { value: 5, label: "page sizes to export, PDF or Word" },
+      { value: 0, label: "words of yours it ever changes" },
+    ],
+    features: [
+      "A cast list with portraits that keep the same face in every scene",
+      "Scenes painted from your own sentences, in the style you pick",
+      "A story map that shows where everyone is, without spoiling later chapters",
+      "A timeline in reading order or story order",
+      "Import Word, Markdown or text. Export a book-ready PDF or Word file",
+    ],
+    ai: "Gemini reads each scene and pulls out who is there, where they are and what happened. Every fact has to point to a sentence: no quote, no fact. Corrections you make are locked, and nothing is painted until you press Paint.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tiptap", "Supabase", "Gemini", "Tailwind CSS"],
+    pull: "Write a sentence and watch the scene appear beside it. I’m building this one right now.",
+  },
+
+  // ---------------------------------------------------------- AI systems
+  {
     slug: "wika-hq",
     name: "Wika HQ",
     tagline: "The company’s whole workspace in one dashboard, with an AI teammate built in.",
-    category: "Flagship",
+    category: "AI systems",
     role: "Founder & builder",
     period: "2026",
     status: "Internal",
@@ -240,10 +274,7 @@ export const projects: Project[] = [
     ],
     ai: "Ask Wika answers questions about the company with permission-scoped, read-only tools. /catchup summarizes what you missed, threads become tickets, and Email Studio drafts outreach. An MCP server lets Claude or Cursor operate HQ directly.",
     stack: ["Next.js", "React", "Neon", "Supabase", "TipTap", "Groq", "MCP", "Vercel Cron", "PWA"],
-    pull: "33 tools, one login. The team stopped switching apps and started shipping.",
   },
-
-  // ---------------------------------------------------------- AI systems
   {
     slug: "devcon-agent-kit",
     name: "DEVCON Agent Kit",

@@ -92,9 +92,9 @@ const NotFound = () => {
       </p>
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-        <Cta to="/">Take me home</Cta>
+        <Cta to="/">Take Me Home</Cta>
         <Cta to="/work" variant="secondary">
-          See my work
+          See My Work
         </Cta>
       </div>
     </main>

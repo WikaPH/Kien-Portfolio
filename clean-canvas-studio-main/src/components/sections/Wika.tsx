@@ -7,7 +7,7 @@ import { WIKA } from "@/data/profile";
 
 const SCREENS = [1, 2, 3, 4, 5, 6, 7].map((i) => `/wika/sim-${i}.webp`);
 
-/** Founder & CEO: Wika PH, told with September 2026's numbers. */
+/** Founder & CEO: Wika PH, told with its totals since launch. */
 const Wika = () => (
   <section id="wika" className="relative z-10 py-24 md:py-36">
     <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
@@ -68,7 +68,7 @@ const Wika = () => (
           <Reveal delay={0.4} className="mt-10 flex flex-wrap items-center gap-3">
             <Cta href={WIKA.url}>Visit wikaph.com</Cta>
             <Cta href={WIKA.release} variant="secondary">
-              September report
+              October Report
             </Cta>
           </Reveal>
         </div>
@@ -77,22 +77,23 @@ const Wika = () => (
       {/* The number, Apple-sized */}
       <div className="mt-24 border-t border-ink/10 pt-12">
         <Reveal>
-          <div className="eyebrow">First month on the App Store</div>
+          <div className="eyebrow">Since launch, as of {WIKA.downloadsAsOf}</div>
           <div className="mt-4 font-hn text-[clamp(5rem,20vw,16rem)] font-medium leading-[0.85] tracking-[-0.06em]">
             <CountUp value={WIKA.headline.value} duration={2.2} />
           </div>
-          <div className="mt-4 max-w-md text-ink/60">
-            {WIKA.headline.label}, plus 161+ testers on the Android beta.{" "}
+          <div className="mt-6 max-w-md text-ink/60 md:mt-12">
+            {WIKA.headline.label} since September 2026.{" "}
             <LinkPreview url={WIKA.release} className="font-medium text-ink underline decoration-ink/25 underline-offset-4">
-              Read the release
+              Read the October report
             </LinkPreview>
           </div>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-6">
+        <div className="eyebrow mt-16">Learning, as of {WIKA.asOf}</div>
+        <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-6">
           {WIKA.stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.06}>
-              <div className="text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-none tracking-[-0.04em]">
+              <div className="text-[clamp(2.25rem,5vw,3.5rem)] lg:text-[2.75rem] font-medium leading-none tracking-[-0.04em]">
                 <CountUp value={s.value} suffix={s.suffix} decimals={s.decimals} ticks={i === 0} />
               </div>
               <div className="mt-3 max-w-[12rem] text-sm text-ink/55">{s.label}</div>

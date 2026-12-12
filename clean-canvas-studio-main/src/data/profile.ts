@@ -13,6 +13,9 @@ export const LINKS = {
   github: "https://github.com/kienserapio",
   facebook: "https://www.facebook.com/kienserapio28",
   medium: "https://medium.com/@kienserapio",
+  x: "https://x.com/kienserapio",
+  tiktok: "https://www.tiktok.com/@imjustkien",
+  instagram: "https://www.instagram.com/serapiokien",
   wika: "https://wikaph.com",
 };
 
@@ -36,28 +39,34 @@ export const ROLES = [
 
 /** The formal bionote (third person), shown right after the hero. */
 export const BIONOTE =
-  "Kien Leriss R. Serapio is the Founder and Chief Executive Officer of Wika PH, a Philippine EdTech startup dedicated to preserving and teaching regional Filipino languages, which welcomed more than 2,000 learners in its first month on the App Store. He is recognized among StellarPH’s PH100 Brightest Minds Under 30. He works professionally as a software developer and AI engineer, specializing in automated workflows, offline and on-device AI, and enterprise systems that replace paper with software.";
+  "Kien Leriss R. Serapio is the Founder and Chief Executive Officer of Wika PH, a Philippine EdTech startup dedicated to preserving and teaching regional Filipino languages, which reached more than 3,900 learners in its first three months. He is recognized among StellarPH’s PH100 Brightest Minds Under 30. He works professionally as a software developer and AI engineer, specializing in automated workflows, offline and on-device AI, and enterprise systems that replace paper with software.";
 
 // ---------------------------------------------------------------- Wika
 
-/** Source: wikaph.com/updates/wika-ph-september-2026 (Sept 1–30, 2026, Manila time). */
+/**
+ * Totals run from launch (Sept 1, 2026) to the end of `asOf`, Manila time. Learners and lessons: Wika PH's database.
+ * Downloads: App Store Connect and Google Play Console. Weekly learners and quiz accuracy are the best month (September).
+ */
 export const WIKA = {
+  asOf: "November 30, 2026",
+  /** Total across both stores, confirmed by Kien on this date. */
+  downloadsAsOf: "December 12, 2026",
   url: "https://wikaph.com",
   appStore: "https://apps.apple.com/ph/app/wika-ph-filipino-languages/id6795520282",
-  release: "https://www.wikaph.com/updates/wika-ph-september-2026",
+  release: "https://www.wikaph.com/updates/wika-ph-october-2026",
   lede:
     "A language-learning app for the languages of the Philippines. Short lessons, quizzes and daily streaks in Tagalog, Cebuano, Ilocano, Hiligaynon and Asi, with Dialecto, a voice AI tutor you can talk to. Five languages today, expanding to ten.",
-  headline: { value: 4790, label: "App Store downloads in the first month" },
+  headline: { value: 7600, label: "downloads on the App Store and Google Play" },
   stats: [
-    { value: 2038, suffix: "", label: "new learners in September" },
-    { value: 14356, suffix: "", label: "lessons completed" },
+    { value: 3900, suffix: "+", label: "learners signed up" },
+    { value: 41500, suffix: "+", label: "lessons completed" },
     { value: 1373, suffix: "", label: "weekly active learners at peak" },
-    { value: 93.5, suffix: "%", label: "average quiz accuracy", decimals: 1 },
-    { value: 39, suffix: "%", label: "of learners outside the Philippines" },
+    { value: 93.5, suffix: "%", label: "quiz accuracy in the best month", decimals: 1 },
+    { value: 50, suffix: "%", label: "of new learners live abroad" },
     { value: 4.8, suffix: "★", label: "App Store rating", decimals: 1 },
   ],
   bullets: [
-    "Built for Filipinos at home and the diaspora abroad. 31% of learners study to connect with family.",
+    "Built for Filipinos at home and the diaspora abroad. 36% of new learners study to connect with family.",
     "More than 50× the beta’s lessons in the first month, with 94% of new sign-ups finishing onboarding.",
     "I lead a team of six across engineering, product, design and growth, and partner with the Romblon Provincial Office to validate Asi content.",
   ],
@@ -85,7 +94,7 @@ export const experiences: Experience[] = [
     place: "Manila",
     logo: "/logos/icon.png",
     bullets: [
-      "Founded and scaled an AI-powered language-learning platform for Philippine languages: 4,790 App Store downloads and 2,038 new learners in its first month.",
+      "Founded and scaled an AI-powered language-learning platform for Philippine languages: 7,600 downloads and more than 3,900 learners since September 2026.",
       "Built Dialecto, a conversational voice tutor for regional languages, and lead a cross-functional team of six.",
       "Partnered with the Romblon Provincial Office to validate regional language content.",
     ],

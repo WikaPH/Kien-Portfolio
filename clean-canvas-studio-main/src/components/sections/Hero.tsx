@@ -54,7 +54,7 @@ const Hero = () => {
 
   return (
     <section id="home" ref={ref} className="relative h-[100svh] min-h-[560px] w-full overflow-hidden text-ink">
-      <h1 className="sr-only">Kien Serapio: Founder of Wika PH, AI Engineer and Software Developer</h1>
+      <h1 className="sr-only">Kien Serapio: Founder of Wika PH, AI engineer and software developer in the Philippines</h1>
 
       {/* Greeting + name + roles, all behind the portrait */}
       <div className="absolute inset-x-0 top-[13svh] z-10 sm:top-[12svh]">
@@ -86,30 +86,33 @@ const Hero = () => {
       </div>
 
       {/* Portrait: tall enough that the head reaches the top of the name */}
-      <motion.div
-        className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center"
-        style={{ y: portraitY, scale: portraitScale, transformOrigin: "50% 100%" }}
-      >
-        <img
-          src="/kien-cutout.webp"
-          alt="Portrait of Kien Serapio"
-          width={1180}
-          height={1130}
-          {...{ fetchpriority: "high" }}
-          decoding="async"
-          className="anim-portrait h-[86svh] w-auto max-w-none object-contain object-bottom sm:h-[90svh]"
-          style={{
-            ...at(380),
-            WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
-            maskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
-          }}
-        />
-      </motion.div>
+      {/* The outer mask stays put, so the sinking portrait fades into the page instead of being cut off */}
+      <div className="pointer-events-none absolute inset-0 z-20 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]">
+        <motion.div
+          className="absolute inset-0 flex items-end justify-center"
+          style={{ y: portraitY, scale: portraitScale, transformOrigin: "50% 100%" }}
+        >
+          <img
+            src="/kien-cutout.webp"
+            alt="Portrait of Kien Serapio"
+            width={1180}
+            height={1130}
+            {...{ fetchpriority: "high" }}
+            decoding="async"
+            className="anim-portrait h-[86svh] w-auto max-w-none object-contain object-bottom sm:h-[90svh]"
+            style={{
+              ...at(380),
+              WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
+              maskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
+            }}
+          />
+        </motion.div>
+      </div>
 
       {/* Footer */}
       <motion.div
         style={{ opacity: fade }}
-        className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-24 font-hn text-xs leading-relaxed text-ink/70 sm:px-10 sm:pb-9 sm:text-sm"
+        className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-24 font-hn text-xs leading-relaxed text-ink sm:px-10 sm:pb-28 sm:text-sm sm:text-ink/70 lg:pb-9"
       >
         <div className="anim-fade-up" style={at(1250)}>
           <div className="text-ink">Founder &amp; CEO, Wika PH</div>

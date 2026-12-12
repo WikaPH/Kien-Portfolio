@@ -3,9 +3,12 @@
  * (vite.config.ts, `route-html`) writes it into each route's own HTML file, so crawlers get the right
  * title and canonical before any JavaScript runs. A route missing here has no file and returns 404.
  */
-import { mediaFor, projects, type Project } from "@/data/projects";
+import { answers, type Answer } from "@/data/answers";
+import { CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
+import { mediaFor, projectBySlug, projects, type Project } from "@/data/projects";
 import { articles, type ArticleMeta } from "@/data/writing";
-import { SITE_URL } from "@/lib/site";
+import { ALL_FAQS, OFFERS } from "@/data/services";
+import { PERSON_ID, SITE_URL } from "@/lib/site";
 
 export type PageMeta = {
   title: string;
@@ -14,15 +17,19 @@ export type PageMeta = {
   type?: "website" | "profile" | "article";
   image?: string;
   imageAlt?: string;
+  /** Structured data written into this page's HTML at build time. */
+  ld?: Record<string, unknown>[];
+  /** Page text for readers without JavaScript, which includes most AI crawlers. */
+  text?: { h: string; p: string[] }[];
 };
 
 const clip = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/[\s,.;:]+\S*$/, "")}…`);
 
 export const PAGES = {
   home: {
-    title: "Kien Serapio — Founder of Wika PH, AI Engineer & Software Developer",
+    title: "Kien Serapio | Wika PH Founder & AI Engineer in the Philippines",
     description:
-      "Kien Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI Engineer and Software Developer from Quezon City building offline AI, enterprise systems and apps used worldwide.",
+      "Kien Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI engineer and software developer in the Philippines who builds AI products and custom software.",
     path: "/",
     type: "profile",
   },
@@ -56,7 +63,57 @@ export const PAGES = {
     description: "Essays by Kien Serapio on AI, software craft, startups and building products for the Philippines.",
     path: "/writing",
   },
+  contact: {
+    title: "Contact Kien Serapio | AI engineer in the Philippines",
+    description: "Tell Kien Serapio, Founder & CEO of Wika PH, what slows your team down. See the companies he has built for, how projects work, and answers to common questions.",
+    path: "/contact",
+    ld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        url: `${SITE_URL}/contact`,
+        name: "Contact Kien Serapio",
+        about: { "@id": PERSON_ID },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "AI product and custom software development",
+        url: `${SITE_URL}/contact`,
+        provider: { "@id": PERSON_ID },
+        areaServed: "Worldwide",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Ways to start",
+          itemListElement: OFFERS.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o.name, description: o.blurb } })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        url: `${SITE_URL}/contact#faqs`,
+        mainEntity: ALL_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+    text: [
+      { h: "Results", p: RESULTS.map((r) => `${r.company}: ${r.value.toLocaleString("en-US")}${r.suffix ?? ""} ${r.label}`) },
+      {
+        h: "Companies I’ve worked with, and what I built for them",
+        p: [...CLIENT_WORK.map((c) => `${projectBySlug(c.slug)!.name}: ${c.built}`), ...TEAMS.map((t) => `${t.company}: ${t.built}`)],
+      },
+      ...OFFERS.map((o) => ({ h: o.name, p: [o.blurb, ...o.gets] })),
+      ...ALL_FAQS.map((f) => ({ h: f.q, p: f.help ? [f.a, `How I can help: ${f.help}`] : [f.a] })),
+    ],
+  },
 } satisfies Record<string, PageMeta>;
+
+export const answerMeta = (a: Answer): PageMeta => ({
+  title: a.title,
+  description: a.description,
+  path: a.path,
+  type: "article",
+  text: [{ h: a.question, p: [a.short] }, ...a.sections.map((s) => ({ h: s.h, p: [...(s.p ? [s.p] : []), ...(s.list ?? [])] }))],
+});
 
 export const projectMeta = (p: Project): PageMeta => {
   const m = mediaFor(p.slug);
@@ -80,4 +137,4 @@ export const articleMeta = (a: ArticleMeta): PageMeta => ({
   imageAlt: a.coverAlt,
 });
 
-export const allPages = (): PageMeta[] => [...Object.values(PAGES), ...projects.map(projectMeta), ...articles.map(articleMeta)];
+export const allPages = (): PageMeta[] => [...Object.values(PAGES), ...answers.map(answerMeta), ...projects.map(projectMeta), ...articles.map(articleMeta)];

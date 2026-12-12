@@ -264,6 +264,30 @@ export type Press = {
 
 export const press: Press[] = [
   {
+    id: "gma-saksi",
+    outlet: "GMA Saksi",
+    kind: "TV",
+    title: "Saksi Livestream: October 23, 2026",
+    date: "Oct 2026",
+    url: "https://www.youtube.com/watch?v=ib9JK_b-xjg",
+  },
+  {
+    id: "manila-times",
+    outlet: "The Manila Times",
+    kind: "Article",
+    title: "Wika: A fun way to learn PH languages",
+    date: "Oct 2026",
+    url: "https://www.manilatimes.net/2026/10/15/campus-press/wika-a-fun-way-to-learn-ph-languages/2445379",
+  },
+  {
+    id: "one-ph",
+    outlet: "One PH",
+    kind: "TV",
+    title: "Bagong language-learning app, nagtuturo ng iba't ibang wikang Pinoy",
+    date: "Oct 2026",
+    url: "https://www.youtube.com/watch?v=gOxTIei7Twc",
+  },
+  {
     id: "dzmm",
     outlet: "DZMM TeleRadyo",
     kind: "TV",

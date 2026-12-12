@@ -11,6 +11,7 @@ import { ScrollProgress } from "@/components/fx/ScrollProgress";
 import Island from "@/components/Island";
 import Dock from "@/components/Dock";
 import CvModal from "@/components/CvModal";
+import { answers } from "@/data/answers";
 import Home from "./pages/Home.tsx";
 
 // Everything but the home page is split out so the first paint stays small.
@@ -21,10 +22,14 @@ const Events = lazy(() => import("./pages/Events.tsx"));
 const Awards = lazy(() => import("./pages/Awards.tsx"));
 const Writing = lazy(() => import("./pages/Writing.tsx"));
 const Article = lazy(() => import("./pages/Article.tsx"));
+const ContactPage = lazy(() => import("./pages/Contact.tsx"));
+const Answer = lazy(() => import("./pages/Answer.tsx"));
+const Contact = lazy(() => import("@/components/sections/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Cursor = lazy(() => import("@/components/fx/Cursor"));
 
-const Page = ({ children }: { children: React.ReactNode }) => {
+/** Every page ends with the contact section, unless `bare`: home has its own and the Contact page is the form itself. */
+const Page = ({ children, bare = false }: { children: React.ReactNode; bare?: boolean }) => {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -33,7 +38,16 @@ const Page = ({ children }: { children: React.ReactNode }) => {
       exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
       transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
     >
-      <Suspense fallback={<div className="min-h-screen" />}>{children}</Suspense>
+      <Suspense fallback={<div className="min-h-screen" />}>
+        {bare ? (
+          children
+        ) : (
+          <>
+            <div className="[&>main]:!pb-8">{children}</div>
+            <Contact />
+          </>
+        )}
+      </Suspense>
     </motion.div>
   );
 };
@@ -59,7 +73,7 @@ const AppRoutes = () => {
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Page><Home /></Page>} />
+        <Route path="/" element={<Page bare><Home /></Page>} />
         <Route path="/about" element={<Page><About /></Page>} />
         <Route path="/work" element={<Page><Work /></Page>} />
         <Route path="/work/:slug" element={<Page><Project /></Page>} />
@@ -67,11 +81,18 @@ const AppRoutes = () => {
         <Route path="/awards" element={<Page><Awards /></Page>} />
         <Route path="/writing" element={<Page><Writing /></Page>} />
         <Route path="/writing/:slug" element={<Page><Article /></Page>} />
+        <Route path="/contact" element={<Page bare><ContactPage /></Page>} />
+        {answers.map((a) => (
+          <Route key={a.path} path={a.path} element={<Page><Answer /></Page>} />
+        ))}
         {/* old URLs */}
+        <Route path="/work-with-me" element={<Navigate to="/contact" replace />} />
+        <Route path="/hire-me" element={<Navigate to="/contact" replace />} />
+        <Route path="/faq" element={<Navigate to="/contact#faqs" replace />} />
         <Route path="/achievements" element={<Navigate to="/awards" replace />} />
         <Route path="/speaking" element={<Navigate to="/events" replace />} />
         <Route path="/projects" element={<Navigate to="/work" replace />} />
-        <Route path="*" element={<Page><NotFound /></Page>} />
+        <Route path="*" element={<Page bare><NotFound /></Page>} />
       </Routes>
     </AnimatePresence>
   );

@@ -19,6 +19,16 @@ describe("routeHtml", () => {
     expect(c('meta[name="robots"]')).toContain("index, follow");
   });
 
+  it("writes page text and structured data that cannot break out of its tag", () => {
+    const html = routeHtml(template, { ...page, ld: [{ x: "</script><b>" }], text: [{ h: "Q <1>", p: ["A & B"] }] });
+    const d = doc(html);
+    const ld = [...d.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent ?? ""));
+    expect(ld.some((o) => o.x === "</script><b>")).toBe(true);
+    expect(ld.find((o) => o["@type"] === "BreadcrumbList").itemListElement.map((i: { name: string }) => i.name)).toEqual(["Home", "Work", page.title]);
+    expect(html).toContain("<h2>Q &lt;1&gt;</h2>");
+    expect(html).toContain("<p>A &amp; B</p>");
+  });
+
   it("fails when the template loses a tag", () => {
     expect(() => routeHtml(template.replace(/<title>.*<\/title>/, ""), page)).toThrow(/expected one/);
   });
