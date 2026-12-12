@@ -28,4 +28,6 @@ it("notFoundHtml is noindex with no canonical", () => {
   const d = doc(notFoundHtml(template));
   expect(d.querySelector("link[rel=canonical]")).toBeNull();
   expect(d.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, nofollow");
+  expect(d.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe("Page not found — Kien Serapio");
+  expect(d.querySelector('meta[property="og:url"]')).toBeNull();
 });

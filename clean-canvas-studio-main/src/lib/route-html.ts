@@ -46,5 +46,10 @@ export const notFoundHtml = (template: string) => {
   h = swap(h, /\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "");
   h = meta(h, "name", "robots", "noindex, nofollow");
   h = meta(h, "name", "description", text);
+  h = meta(h, "property", "og:title", title);
+  h = meta(h, "property", "og:description", text);
+  h = meta(h, "name", "twitter:title", title);
+  h = meta(h, "name", "twitter:description", text);
+  h = swap(h, /\s*<meta property="og:url" content="[^"]*"\s*\/?>/, "");
   return body(h, title, text);
 };

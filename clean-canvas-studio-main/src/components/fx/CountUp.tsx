@@ -31,8 +31,8 @@ export const CountUp = ({
   className?: string;
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  // Seen at all: includes the bottom 15% where the roll has not started yet.
+  // From the first visible pixel, so a visitor who stops scrolling there never sees a parked zero.
+  const inView = useInView(ref, { once: true });
   const near = useInView(ref, { once: true, margin: "0px 0px 15% 0px" });
   const armed = useRef(false);
   const reduce = useReducedMotion();
@@ -52,6 +52,7 @@ export const CountUp = ({
     let lastTick = 0;
     const controls = animate(0, value, {
       duration,
+      delay: 0.25, // lets the parent reveal fade in first
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => {
         el.textContent = `${prefix}${fmt(v, decimals)}${suffix}`;

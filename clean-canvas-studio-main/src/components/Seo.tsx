@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import {
   DEFAULT_OG_IMAGE,
+  DEFAULT_OG_SIZE,
   OG_IMAGE_ALT,
   SITE_NAME,
   absoluteUrl,
@@ -78,6 +79,10 @@ const Seo = ({
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:image", image);
+    for (const [side, px] of Object.entries(DEFAULT_OG_SIZE)) {
+      if (image === DEFAULT_OG_IMAGE) upsertMeta("property", `og:image:${side}`, px);
+      else document.head.querySelector(`meta[property="og:image:${side}"]`)?.remove();
+    }
     upsertMeta("property", "og:image:alt", imageAlt);
     upsertMeta("property", "og:locale", "en_PH");
 
