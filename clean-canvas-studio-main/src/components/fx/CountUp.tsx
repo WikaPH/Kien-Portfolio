@@ -8,6 +8,9 @@ const fmt = (v: number, decimals: number) =>
 /**
  * Counts 0 → value once when scrolled into view. Writes straight to the DOM
  * (no React re-render per frame) and ticks softly as the digits roll.
+ *
+ * The DOM holds the real value until the visitor scrolls close, so crawlers never read "0". It drops to zero just
+ * below the fold, out of sight. A number already on screen (no scroll, or a jump) stays put: it never rolls back.
  */
 export const CountUp = ({
   value,
@@ -29,12 +32,23 @@ export const CountUp = ({
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
+  // Seen at all: includes the bottom 15% where the roll has not started yet.
+  const near = useInView(ref, { once: true, margin: "0px 0px 15% 0px" });
+  const armed = useRef(false);
   const reduce = useReducedMotion();
   const final = `${prefix}${fmt(value, decimals)}${suffix}`;
 
   useEffect(() => {
     const el = ref.current;
-    if (!inView || reduce || !el) return;
+    if (!near || inView || reduce || !el || window.scrollY === 0) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    armed.current = true;
+    el.textContent = `${prefix}${fmt(0, decimals)}${suffix}`;
+  }, [near, inView, reduce, prefix, suffix, decimals]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!inView || reduce || !el || !armed.current) return;
     let lastTick = 0;
     const controls = animate(0, value, {
       duration,
@@ -54,8 +68,6 @@ export const CountUp = ({
 
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ""}`} aria-label={final}>
-      {/* Real value in the DOM so crawlers and AI engines read it; the
-          roll-up animation overwrites it from 0 once scrolled into view. */}
       {final}
     </span>
   );
