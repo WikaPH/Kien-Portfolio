@@ -46,7 +46,7 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "See How Dialecto Works", to: "/work/dialecto" },
-    cta: { label: "Contact", to: "/contact" },
+    cta: { label: "Work with Me", to: "/contact" },
   },
   {
     path: "/ai-chatbot-for-business",

@@ -38,7 +38,7 @@ const Contact = () => {
 
         <Reveal className="mt-12 flex flex-wrap items-center gap-3" delay={0.15}>
           <Cta to="/contact">
-            <HandshakeIcon size={18} aria-hidden /> Contact
+            <HandshakeIcon size={18} aria-hidden /> Work with Me
           </Cta>
           <Cta onClick={openCv} variant="secondary">
             View Resume
