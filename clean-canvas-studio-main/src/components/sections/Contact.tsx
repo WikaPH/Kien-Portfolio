@@ -19,13 +19,12 @@ const ELSEWHERE = [
 ] as const;
 
 const PAGES = [
-  ["Work with me", "/work-with-me"],
+  ["Contact", "/contact"],
   ["About", "/about"],
   ["Work", "/work"],
   ["Events & speaking", "/events"],
   ["Awards", "/awards"],
   ["Writing", "/writing"],
-  ["Questions and answers", "/faq"],
 ] as const;
 
 const Contact = () => {
@@ -38,8 +37,8 @@ const Contact = () => {
         />
 
         <Reveal className="mt-12 flex flex-wrap items-center gap-3" delay={0.15}>
-          <Cta to="/work-with-me">
-            <HandshakeIcon size={18} aria-hidden /> Work With Me
+          <Cta to="/contact">
+            <HandshakeIcon size={18} aria-hidden /> Contact
           </Cta>
           <Cta onClick={openCv} variant="secondary">
             View Resume

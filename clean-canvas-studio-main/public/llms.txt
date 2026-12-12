@@ -25,7 +25,7 @@ Totals from launch (September 1, 2026) to November 30, 2026:
 - 4.8 stars on the App Store
 - Latest public release: https://www.wikaph.com/updates/wika-ph-october-2026
 
-## Work with Kien (https://www.kienserapio.com/work-with-me)
+## Contact Kien (https://www.kienserapio.com/contact)
 
 - **Scoping sprint**: a workflow map, a build plan in phases, and a quote.
 - **Build**: AI products and custom software, built in phases with acceptance checks.
@@ -51,6 +51,7 @@ Totals from launch (September 1, 2026) to November 30, 2026:
 - **OneTUP** — a better TUP website and student super-app; 10 modules, 12 grounded AI features, 557 tests. https://onetup-app.vercel.app
 - **Wika HQ** — internal workspace for the Wika PH team: 33 tools, an AI assistant and an MCP server.
 - **DEVCON Agent Kit**, **LogMark AI** (Gemini), **WarmApp** (YOLOv8-pose), **Moni** (YOLOv8)
+- **Vignette** — in progress: a writing desk for novelists, with an AI that reads the story and keeps track of characters, places and scenes. https://vignette-ai-writing.vercel.app
 - Client work: **KPVE** (https://kpve.com), **KAP Group**, **SDA Rentals**, **Doc On Call**, **Rare Gem Exchange**, **ByTheWay**
 - **Superkick** (1,439 matches indexed), **DEVCON+** (https://devcon.plus), **Eclipse** (Global Game Jam 2026)
 
@@ -74,7 +75,7 @@ Totals from launch (September 1, 2026) to November 30, 2026:
 - Judge — DLSU-D SIKAPTala Hackathon 2026; PUP Software Engineering Day Ideathon 2025
 - AI Resource Speaker — JRU "AI Am Ready" 2025; EARIST COMSA 2025
 - Game Development Speaker — PUP Unlock() 2025; DEVCON Manila Game On Game Jam 2025
-- Organizer — Google Study Jam 2026; Caffeine AI Manila Hackathon 2025 (Event Volunteer Lead); UI/UX Hawk-A-Thon 2025
+- Organizer — Caffeine AI Manila Hackathon 2025 (Event Volunteer Lead); UI/UX Hawk-A-Thon 2025
 
 ## Press
 
@@ -96,8 +97,8 @@ Totals from launch (September 1, 2026) to November 30, 2026:
 - [Events & speaking](https://www.kienserapio.com/events)
 - [Awards](https://www.kienserapio.com/awards)
 - [Writing](https://www.kienserapio.com/writing)
-- [Work with me](https://www.kienserapio.com/work-with-me)
-- [Questions and answers](https://www.kienserapio.com/faq)
+- [Contact](https://www.kienserapio.com/contact)
+- [FAQs](https://www.kienserapio.com/contact#faqs)
 - [How do I hire an AI engineer in the Philippines?](https://www.kienserapio.com/ai-developer-philippines)
 - [What does an AI chatbot for a small business cost?](https://www.kienserapio.com/ai-chatbot-for-business)
 - [How long does it take to build an app MVP?](https://www.kienserapio.com/mvp-development-philippines)

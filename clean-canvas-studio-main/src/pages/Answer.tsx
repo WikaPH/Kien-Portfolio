@@ -28,7 +28,7 @@ const Answer = () => {
       </Reveal>
       <Reveal delay={0.16} className="mt-8 flex flex-wrap gap-3">
         <Cta to={a.cta.to}>
-          {a.cta.label === "Work With Me" && <HandshakeIcon size={18} aria-hidden />} {a.cta.label}
+          {a.cta.label === "Contact" && <HandshakeIcon size={18} aria-hidden />} {a.cta.label}
         </Cta>
         <Cta to={a.proof.to} variant="secondary">
           {a.proof.label}

@@ -5,6 +5,8 @@
     { "source": "/achievements", "destination": "/awards", "permanent": true },
     { "source": "/speaking", "destination": "/events", "permanent": true },
     { "source": "/projects", "destination": "/work", "permanent": true },
-    { "source": "/hire-me", "destination": "/work-with-me", "permanent": true }
+    { "source": "/hire-me", "destination": "/contact", "permanent": true },
+    { "source": "/work-with-me", "destination": "/contact", "permanent": true },
+    { "source": "/faq", "destination": "/contact#faqs", "permanent": true }
   ]
 }

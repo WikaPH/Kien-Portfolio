@@ -22,14 +22,13 @@ const Events = lazy(() => import("./pages/Events.tsx"));
 const Awards = lazy(() => import("./pages/Awards.tsx"));
 const Writing = lazy(() => import("./pages/Writing.tsx"));
 const Article = lazy(() => import("./pages/Article.tsx"));
-const WorkWithMe = lazy(() => import("./pages/WorkWithMe.tsx"));
+const ContactPage = lazy(() => import("./pages/Contact.tsx"));
 const Answer = lazy(() => import("./pages/Answer.tsx"));
-const Faq = lazy(() => import("./pages/Faq.tsx"));
 const Contact = lazy(() => import("@/components/sections/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Cursor = lazy(() => import("@/components/fx/Cursor"));
 
-/** Every page ends with the contact section, unless `bare`: home has its own and Work with me is the form itself. */
+/** Every page ends with the contact section, unless `bare`: home has its own and the Contact page is the form itself. */
 const Page = ({ children, bare = false }: { children: React.ReactNode; bare?: boolean }) => {
   const reduce = useReducedMotion();
   return (
@@ -82,13 +81,14 @@ const AppRoutes = () => {
         <Route path="/awards" element={<Page><Awards /></Page>} />
         <Route path="/writing" element={<Page><Writing /></Page>} />
         <Route path="/writing/:slug" element={<Page><Article /></Page>} />
-        <Route path="/work-with-me" element={<Page bare><WorkWithMe /></Page>} />
-        <Route path="/faq" element={<Page><Faq /></Page>} />
+        <Route path="/contact" element={<Page bare><ContactPage /></Page>} />
         {answers.map((a) => (
           <Route key={a.path} path={a.path} element={<Page><Answer /></Page>} />
         ))}
-        <Route path="/hire-me" element={<Navigate to="/work-with-me" replace />} />
         {/* old URLs */}
+        <Route path="/work-with-me" element={<Navigate to="/contact" replace />} />
+        <Route path="/hire-me" element={<Navigate to="/contact" replace />} />
+        <Route path="/faq" element={<Navigate to="/contact#faqs" replace />} />
         <Route path="/achievements" element={<Navigate to="/awards" replace />} />
         <Route path="/speaking" element={<Navigate to="/events" replace />} />
         <Route path="/projects" element={<Navigate to="/work" replace />} />

@@ -4,9 +4,10 @@
  * title and canonical before any JavaScript runs. A route missing here has no file and returns 404.
  */
 import { answers, type Answer } from "@/data/answers";
-import { mediaFor, projects, type Project } from "@/data/projects";
+import { BUILDING_NOW, CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
+import { mediaFor, projectBySlug, projects, type Project } from "@/data/projects";
 import { articles, type ArticleMeta } from "@/data/writing";
-import { ALL_FAQS, HIRING_FAQS, OFFERS } from "@/data/services";
+import { ALL_FAQS, OFFERS } from "@/data/services";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 
 export type PageMeta = {
@@ -62,16 +63,23 @@ export const PAGES = {
     description: "Essays by Kien Serapio on AI, software craft, startups and building products for the Philippines.",
     path: "/writing",
   },
-  workWithMe: {
-    title: "Work with me | Kien Serapio, AI engineer in the Philippines",
-    description: "Hire Kien Serapio, Founder & CEO of Wika PH, to plan, build and support AI products and custom software. Start with a scoping sprint.",
-    path: "/work-with-me",
+  contact: {
+    title: "Contact Kien Serapio | AI engineer in the Philippines",
+    description: "Tell Kien Serapio, Founder & CEO of Wika PH, what slows your team down. See the companies he has built for, how projects work, and answers to common questions.",
+    path: "/contact",
     ld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        url: `${SITE_URL}/contact`,
+        name: "Contact Kien Serapio",
+        about: { "@id": PERSON_ID },
+      },
       {
         "@context": "https://schema.org",
         "@type": "Service",
         name: "AI product and custom software development",
-        url: `${SITE_URL}/work-with-me`,
+        url: `${SITE_URL}/contact`,
         provider: { "@id": PERSON_ID },
         areaServed: "Worldwide",
         hasOfferCatalog: {
@@ -80,21 +88,23 @@ export const PAGES = {
           itemListElement: OFFERS.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o.name, description: o.blurb } })),
         },
       },
-    ],
-    text: [...OFFERS.map((o) => ({ h: o.name, p: [o.blurb, ...o.gets] })), ...HIRING_FAQS.slice(0, 5).map((f) => ({ h: f.q, p: [f.a] }))],
-  },
-  faq: {
-    title: "AI, software and design questions answered | Kien Serapio",
-    description: "Plain answers on AI for business, custom software, design and starting a company, from Kien Serapio, Founder of Wika PH and AI engineer.",
-    path: "/faq",
-    ld: [
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
+        url: `${SITE_URL}/contact#faqs`,
         mainEntity: ALL_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
-    text: ALL_FAQS.map((f) => ({ h: f.q, p: f.help ? [f.a, `How I can help: ${f.help}`] : [f.a] })),
+    text: [
+      { h: "Results", p: RESULTS.map((r) => `${r.company}: ${r.value.toLocaleString("en-US")}${r.suffix ?? ""} ${r.label}`) },
+      {
+        h: "Companies I’ve worked with, and what I built for them",
+        p: [...CLIENT_WORK.map((c) => `${projectBySlug(c.slug)!.name}: ${c.built}`), ...TEAMS.map((t) => `${t.company}: ${t.built}`)],
+      },
+      { h: `Building now: ${BUILDING_NOW.name}`, p: [BUILDING_NOW.text] },
+      ...OFFERS.map((o) => ({ h: o.name, p: [o.blurb, ...o.gets] })),
+      ...ALL_FAQS.map((f) => ({ h: f.q, p: f.help ? [f.a, `How I can help: ${f.help}`] : [f.a] })),
+    ],
   },
 } satisfies Record<string, PageMeta>;
 

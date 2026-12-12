@@ -12,7 +12,7 @@ const NAV = [
   { to: "/events", label: "Events" },
   { to: "/awards", label: "Awards" },
   { to: "/writing", label: "Writing" },
-  { to: "/work-with-me", label: "Work with me" },
+  { to: "/contact", label: "Contact" },
 ];
 
 const ICONS = {

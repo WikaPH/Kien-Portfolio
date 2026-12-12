@@ -46,7 +46,7 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "See How Dialecto Works", to: "/work/dialecto" },
-    cta: { label: "Work With Me", to: "/work-with-me" },
+    cta: { label: "Contact", to: "/contact" },
   },
   {
     path: "/ai-chatbot-for-business",
@@ -76,7 +76,7 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "See My AI Work", to: "/work?c=AI%20systems" },
-    cta: { label: "Ask For A Quote", to: "/work-with-me" },
+    cta: { label: "Ask For A Quote", to: "/contact" },
   },
   {
     path: "/mvp-development-philippines",
@@ -105,7 +105,7 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "Read The Wika PH Story", to: "/work/wika-ph" },
-    cta: { label: "Plan Your MVP", to: "/work-with-me" },
+    cta: { label: "Plan Your MVP", to: "/contact" },
   },
   {
     path: "/offline-ai",
@@ -129,15 +129,15 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "See Dialecto", to: "/work/dialecto" },
-    cta: { label: "Talk About An Offline Project", to: "/work-with-me" },
+    cta: { label: "Talk About An Offline Project", to: "/contact" },
   },
   {
     path: "/ai-workshops-philippines",
     question: "Who can run an AI workshop in the Philippines?",
     title: "AI workshops and talks in the Philippines | Kien Serapio",
-    description: "Kien Serapio runs AI talks and hands-on workshops for schools, communities and companies in the Philippines. Topics, past events and how to book.",
+    description: "Kien Serapio runs AI talks and hands-on workshops for companies, communities and schools in the Philippines. Topics, past events and how to book.",
     short:
-      "I do, for schools, student groups and companies. I’m the Founder and CEO of Wika PH and an AI engineer, and I teach from products I’ve shipped. In March 2026 I led a Google Study Jam that took 70 builders from an idea to a design and a working front end.",
+      "I do, for companies, communities and schools. I’m the Founder and CEO of Wika PH and an AI engineer, so I teach from products people use: a language app with 7,600 downloads, and a platform that cut routine tasks at Equilife Medical from about two hours to under 10 minutes.",
     sections: [
       {
         h: "Topics",
@@ -165,7 +165,7 @@ export const answers: Answer[] = [
       },
     ],
     proof: { label: "See Past Events", to: "/events" },
-    cta: { label: "Invite Me To Speak", to: "/work-with-me?need=talk" },
+    cta: { label: "Invite Me To Speak", to: "/contact?need=talk" },
   },
 ];
 

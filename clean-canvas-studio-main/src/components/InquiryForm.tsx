@@ -1,77 +1,115 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
-import { CheckIcon, CopyIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
+import { CheckIcon, CircleNotchIcon, PaperPlaneTiltIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import Cta from "@/components/kit/Cta";
 import { EMAIL } from "@/data/profile";
+import { NEEDS, cleanInquiry, inquiryMail, inquiryProblem, type InquiryField } from "@/lib/inquiry";
+import { scrollToId } from "@/lib/lenis";
 import { sfx } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
-const NEEDS = [
-  { id: "ai", label: "AI product" },
-  { id: "software", label: "Custom software" },
-  { id: "plan", label: "Help with the plan" },
-  { id: "talk", label: "Talk or workshop" },
-] as const;
-
 const FIELD =
-  "w-full rounded-xl border border-ink/20 bg-white/80 px-4 py-3 text-base text-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink/45 focus:border-ink focus:ring-2 focus:ring-ink/15 aria-[invalid=true]:border-ink";
+  "mt-2 w-full rounded-xl border border-ink/20 bg-white/80 px-4 py-3 text-base text-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink/55 focus:border-ink focus:ring-2 focus:ring-ink/15 aria-[invalid=true]:border-ink";
+const LABEL = "text-sm font-medium text-ink";
 
-/**
- * The site has no server, so this writes the email and opens it in the visitor's own mail app. They press send
- * themselves. Without a mail app, Copy message does the same job.
- */
+const ERROR: Record<InquiryField, string> = {
+  problem: "Write a line or two here first.",
+  email: "Enter an email I can reply to.",
+};
+
+/** Sends to api/contact.ts, which emails Kien. If that fails, the same message is ready to send by hand. */
 const InquiryForm = ({ need: initial }: { need?: string | null }) => {
-  const [need, setNeed] = useState<string>(NEEDS.find((n) => n.id === initial)?.id ?? "ai");
-  const [name, setName] = useState("");
-  const [problem, setProblem] = useState("");
-  const [when, setWhen] = useState("");
-  const [missing, setMissing] = useState(false);
-  const [state, setState] = useState<"idle" | "opened" | "copied" | "failed">("idle");
+  const [form, setForm] = useState({ need: NEEDS.find((n) => n.id === initial)?.id ?? "ai", name: "", email: "", problem: "", when: "", leave_blank: "" });
+  const [bad, setBad] = useState<InquiryField | null>(null);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const done = useRef<HTMLHeadingElement>(null);
 
-  const label = NEEDS.find((n) => n.id === need)!.label;
-  const subject = `${label}: ${name.trim() || "new inquiry"}`;
-  const body = `Hi Kien,\n\n${problem.trim()}\n${when.trim() ? `\nWhen: ${when.trim()}\n` : ""}\n${name.trim()}`;
+  useEffect(() => {
+    if (state !== "sent") return;
+    done.current?.focus({ preventScroll: true });
+    // The form was taller than this message, so on a phone the message can land above the screen.
+    scrollToId("inquiry-sent", 0);
+  }, [state]);
 
-  const ready = () => {
-    const ok = problem.trim() !== "";
-    setMissing(!ok);
-    if (!ok) document.getElementById("inquiry-problem")?.focus();
-    return ok;
+  const set = (key: keyof typeof form) => (e: { target: { value: string } }) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+    if (key === bad) setBad(null);
+    if (state === "failed") setState("idle");
   };
 
-  const submit = (e: FormEvent) => {
+  const point = (field: InquiryField) => {
+    setBad(field);
+    document.getElementById(`inquiry-${field}`)?.focus();
+  };
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!ready()) return;
-    setState("opened");
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  const copy = async () => {
-    if (!ready()) return;
+    if (state === "sending") return;
+    const field = inquiryProblem(cleanInquiry(form));
+    if (field) return point(field);
+    setState("sending");
     try {
-      await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${subject}\n\n${body}`);
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(form),
+        signal: AbortSignal.timeout(25_000),
+      });
+      if (!res.ok || !(await res.json()).ok) throw new Error();
       sfx("success");
-      setState("copied");
+      setState("sent");
     } catch {
       setState("failed");
     }
   };
 
+  if (state === "sent")
+    return (
+      <div id="inquiry-sent" className="liquid-glass scroll-mt-24 rounded-[1.5rem] p-6 sm:p-8">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-ink text-white">
+          <CheckIcon size={24} aria-hidden />
+        </span>
+        <h2 ref={done} tabIndex={-1} className="mt-6 font-hn text-2xl font-medium tracking-[-0.03em] text-ink outline-none">
+          Your message is in my inbox.
+        </h2>
+        <p className="mt-2 max-w-[44ch] leading-relaxed text-ink/70">I’ll reply to {form.email.trim()}.</p>
+        <Cta
+          className="mt-6"
+          variant="secondary"
+          onClick={() => {
+            setForm((f) => ({ ...f, problem: "", when: "" }));
+            setState("idle");
+          }}
+        >
+          Send Another
+        </Cta>
+      </div>
+    );
+
+  const mail = inquiryMail(cleanInquiry(form));
+  const error = (field: InquiryField) =>
+    bad === field && (
+      <p id={`inquiry-${field}-error`} role="alert" className="mt-2 text-sm font-medium text-ink">
+        {ERROR[field]}
+      </p>
+    );
+  const invalid = (field: InquiryField) => ({ "aria-invalid": bad === field, "aria-describedby": bad === field ? `inquiry-${field}-error` : undefined });
+
   return (
-    <form onSubmit={submit} noValidate className="liquid-glass flex flex-col gap-6 rounded-[1.5rem] p-5 sm:p-8">
+    <form onSubmit={submit} noValidate aria-label="Contact Kien" className="liquid-glass flex flex-col gap-6 rounded-[1.5rem] p-5 sm:p-8">
       <fieldset>
-        <legend className="text-sm font-medium text-ink">What do you need?</legend>
+        <legend className={LABEL}>What do you need?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {NEEDS.map((n) => (
             <label
               key={n.id}
               className={cn(
                 "relative flex min-h-11 cursor-pointer select-none items-center rounded-full border px-4 text-sm transition-[color,border-color,transform] duration-200 active:scale-[0.97] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/60 has-[:focus-visible]:ring-offset-2",
-                need === n.id ? "border-transparent text-white" : "border-ink/20 bg-white/70 text-ink hover:border-ink/50",
+                form.need === n.id ? "border-transparent text-white" : "border-ink/20 bg-white/70 text-ink hover:border-ink/50",
               )}
             >
-              <input type="radio" name="need" value={n.id} checked={need === n.id} onChange={() => setNeed(n.id)} className="sr-only" data-sfx="tap" />
-              {need === n.id && (
+              <input type="radio" name="need" value={n.id} checked={form.need === n.id} onChange={set("need")} className="sr-only" data-sfx="tap" />
+              {form.need === n.id && (
                 <motion.span layoutId="need-pill" className="absolute -inset-px rounded-full bg-ink" transition={{ type: "spring", bounce: 0.2, visualDuration: 0.35 }} />
               )}
               <span className="relative font-medium">{n.label}</span>
@@ -81,72 +119,76 @@ const InquiryForm = ({ need: initial }: { need?: string | null }) => {
       </fieldset>
 
       <div>
-        <label htmlFor="inquiry-problem" className="text-sm font-medium text-ink">
-          {need === "talk" ? "Tell me about the event" : "What problem should it solve?"}
+        <label htmlFor="inquiry-problem" className={LABEL}>
+          {form.need === "talk" ? "Tell me about the event" : "What problem should it solve?"}
         </label>
         <textarea
           id="inquiry-problem"
           rows={4}
           required
-          value={problem}
-          aria-invalid={missing}
-          aria-describedby={missing ? "inquiry-error" : undefined}
-          onChange={(e) => {
-            setProblem(e.target.value);
-            setMissing(false);
-            setState("idle");
-          }}
-          placeholder={need === "talk" ? "The audience, the topic and the place" : "Who does the work today, and what slows them down"}
-          className={cn(FIELD, "mt-2 resize-y leading-relaxed")}
+          maxLength={5000}
+          value={form.problem}
+          {...invalid("problem")}
+          onChange={set("problem")}
+          placeholder={form.need === "talk" ? "The audience, the topic and the place" : "Who does the work today, and what slows them down"}
+          className={cn(FIELD, "resize-y leading-relaxed")}
         />
-        {missing && (
-          <p id="inquiry-error" role="alert" className="mt-2 text-sm font-medium text-ink">
-            Write a line or two here first.
-          </p>
-        )}
+        {error("problem")}
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="inquiry-name" className="text-sm font-medium text-ink">
+          <label htmlFor="inquiry-name" className={LABEL}>
             Your name
           </label>
-          <input id="inquiry-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={cn(FIELD, "mt-2")} />
+          <input id="inquiry-name" autoComplete="name" maxLength={100} value={form.name} onChange={set("name")} className={FIELD} />
         </div>
         <div>
-          <label htmlFor="inquiry-when" className="text-sm font-medium text-ink">
-            When do you need it?
+          <label htmlFor="inquiry-email" className={LABEL}>
+            Your email
           </label>
-          <input id="inquiry-when" value={when} onChange={(e) => setWhen(e.target.value)} placeholder="Optional" className={cn(FIELD, "mt-2")} />
+          <input id="inquiry-email" type="email" inputMode="email" autoComplete="email" required maxLength={200} value={form.email} {...invalid("email")} onChange={set("email")} className={FIELD} />
+          {error("email")}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div>
+        <label htmlFor="inquiry-when" className={LABEL}>
+          When do you need it?
+        </label>
+        <input id="inquiry-when" maxLength={200} value={form.when} onChange={set("when")} placeholder="Optional" className={FIELD} />
+      </div>
+
+      {/* Bots fill this in, people never see it. */}
+      <input name="leave_blank" value={form.leave_blank} onChange={set("leave_blank")} tabIndex={-1} autoComplete="off" aria-hidden className="absolute h-px w-px opacity-0" />
+
+      <div>
         <button
           type="submit"
+          aria-disabled={state === "sending"}
           data-sfx="press"
-          className="no-scale inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-white outline-none transition-transform duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-2 active:scale-[0.97]"
+          className="no-scale inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-white outline-none transition-[transform,opacity] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-2 active:scale-[0.97] aria-disabled:opacity-70"
         >
-          <PaperPlaneTiltIcon size={17} aria-hidden /> Open In My Email
+          {state === "sending" ? <CircleNotchIcon size={17} aria-hidden className="animate-spin" /> : <PaperPlaneTiltIcon size={17} aria-hidden />}
+          {state === "sending" ? "Sending" : "Send Message"}
         </button>
-        <Cta onClick={copy} variant="secondary">
-          Copy Message
-        </Cta>
+        <div role="status" className="mt-4 text-sm leading-relaxed text-ink/70">
+          {state === "failed" ? (
+            <p className="flex items-start gap-2 text-ink">
+              <WarningCircleIcon size={18} aria-hidden className="mt-0.5 shrink-0" />
+              <span>
+                It didn’t send, and your message is still here.{" "}
+                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.text)}`} className="font-medium underline underline-offset-4">
+                  Send it from your own email
+                </a>{" "}
+                instead.
+              </span>
+            </p>
+          ) : (
+            "It goes straight to my email. This site doesn’t store it."
+          )}
+        </div>
       </div>
-      <p role="status" className="flex min-h-5 items-center gap-2 text-sm text-ink/65">
-        {state === "opened" && "Your email app should be open. Press send there and it reaches me."}
-        {state === "copied" && (
-          <>
-            <CheckIcon size={16} aria-hidden /> Copied. Paste it into an email to {EMAIL}.
-          </>
-        )}
-        {state === "failed" && (
-          <>
-            <CopyIcon size={16} aria-hidden /> Your browser blocked copying. Write to {EMAIL}.
-          </>
-        )}
-        {state === "idle" && "Nothing is sent or stored by this site."}
-      </p>
     </form>
   );
 };

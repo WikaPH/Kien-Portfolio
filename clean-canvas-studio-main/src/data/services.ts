@@ -1,4 +1,4 @@
-/** What Kien offers, and the questions people ask before hiring. Used by /work-with-me and /faq. */
+/** What Kien offers, and the questions people ask before hiring. Used by /contact. */
 
 import { WIKA } from "@/data/profile";
 
@@ -76,7 +76,7 @@ const WHO: Faq = {
   a: "Kien Serapio is the Founder and CEO of Wika PH, an AI engineer and a software developer from Quezon City, Philippines. He is one of StellarPH’s PH100 Brightest Minds Under 30.",
 };
 
-/** Everything on /faq, in page order. */
+/** The FAQs on /contact, in page order. */
 export const FAQ_GROUPS: { id: string; title: string; items: Faq[] }[] = [
   { id: "hiring", title: "Working with me", items: HIRING_FAQS },
   {
@@ -207,7 +207,7 @@ export const FAQ_GROUPS: { id: string; title: string; items: Faq[] }[] = [
   },
   {
     id: "students",
-    title: "Students and events",
+    title: "Learning and talks",
     items: [
       {
         q: "How do I start learning AI engineering as a student?",
@@ -220,12 +220,12 @@ export const FAQ_GROUPS: { id: string; title: string; items: Faq[] }[] = [
       },
       {
         q: "What topics do you speak about?",
-        a: "I speak about building AI tools people can trust, AI ethics, designing with AI, career readiness and starting a company young. I’ve spoken for DEVCON Manila, Batangas State University, José Rizal University and SK Pembo in Taguig.",
+        a: "I speak about building AI tools people can trust, AI ethics, designing with AI, career readiness and starting a company young. My latest was DEVCON Manila’s 2026 panel on how AI is shaping the way we learn, create and work.",
         help: "Tell me who’s in the room and what they’re worried about. I’ll shape the talk around them.",
       },
       {
-        q: "Do you run AI workshops for schools and companies?",
-        a: "Yes. I run hands-on AI workshops in the Philippines for students, communities and teams. In March 2026, I led a Google Study Jam where 70 builders went from an idea to a design and a working front end.",
+        q: "Do you run AI workshops for companies and schools?",
+        a: "Yes. I run hands-on AI workshops in the Philippines for teams, communities and schools. I teach from products people use, like Wika PH and Equilife’s ATLAS, so you see what worked and what didn’t.",
         help: "Tell me who’s coming, what they already know and what they should be able to do by the end. I’ll build the session around that.",
         link: { label: "More about talks and workshops", to: "/ai-workshops-philippines" },
       },
