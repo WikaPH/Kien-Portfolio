@@ -6,6 +6,7 @@
 import { answers, type Answer } from "@/data/answers";
 import { CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
 import { mediaFor, projectBySlug, projects, type Project } from "@/data/projects";
+import { LINK_CARDS } from "@/data/profile";
 import { articles, type ArticleMeta } from "@/data/writing";
 import { ALL_FAQS, OFFERS } from "@/data/services";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
@@ -62,6 +63,12 @@ export const PAGES = {
     title: "Writing — Kien Serapio",
     description: "Essays by Kien Serapio on AI, software craft, startups and building products for the Philippines.",
     path: "/writing",
+  },
+  links: {
+    title: "Links | Kien Serapio",
+    description: "Every place to find Kien Serapio, Founder & CEO of Wika PH: LinkedIn, GitHub, X, Instagram, TikTok, YouTube, Facebook, Medium and wikaph.com. Tap a card or scan its QR code.",
+    path: "/links",
+    text: [{ h: "Links", p: LINK_CARDS.map((l) => `${l.site}: ${l.name}, ${l.handle} (${l.href})`) }],
   },
   contact: {
     title: "Contact Kien Serapio | AI engineer in the Philippines",

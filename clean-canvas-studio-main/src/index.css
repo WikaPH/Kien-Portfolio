@@ -151,6 +151,18 @@
     inset -2px -2px 6px -3px rgba(255, 255, 255, 0.6);
 }
 
+/* /links cards: lift on hover, press on touch. Motion sits on the resting state so it runs both ways. */
+.link-card {
+  transition: scale 420ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-card:hover { scale: 1.02; }
+}
+.link-card:active { scale: 0.97; transition-duration: 140ms; }
+@media (prefers-reduced-motion: reduce) {
+  .link-card, .link-card:hover, .link-card:active { scale: none; transition: none; }
+}
+
 /* The selected-item lens that rides inside the dock: a smaller, denser drop of glass. */
 .liquid-lens {
   background:

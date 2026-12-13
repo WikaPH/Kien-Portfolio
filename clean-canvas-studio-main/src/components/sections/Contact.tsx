@@ -15,6 +15,7 @@ const ELSEWHERE = [
   ["X", LINKS.x],
   ["TikTok", LINKS.tiktok],
   ["Instagram", LINKS.instagram],
+  ["YouTube", LINKS.youtube],
   ["Wika PH", LINKS.wika],
 ] as const;
 
@@ -25,6 +26,7 @@ const PAGES = [
   ["Events & speaking", "/events"],
   ["Awards", "/awards"],
   ["Writing", "/writing"],
+  ["Links", "/links"],
 ] as const;
 
 const Contact = () => {

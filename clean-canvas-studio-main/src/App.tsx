@@ -23,6 +23,7 @@ const Awards = lazy(() => import("./pages/Awards.tsx"));
 const Writing = lazy(() => import("./pages/Writing.tsx"));
 const Article = lazy(() => import("./pages/Article.tsx"));
 const ContactPage = lazy(() => import("./pages/Contact.tsx"));
+const Links = lazy(() => import("./pages/Links.tsx"));
 const Answer = lazy(() => import("./pages/Answer.tsx"));
 const Contact = lazy(() => import("@/components/sections/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
@@ -82,6 +83,7 @@ const AppRoutes = () => {
         <Route path="/writing" element={<Page><Writing /></Page>} />
         <Route path="/writing/:slug" element={<Page><Article /></Page>} />
         <Route path="/contact" element={<Page bare><ContactPage /></Page>} />
+        <Route path="/links" element={<Page><Links /></Page>} />
         {answers.map((a) => (
           <Route key={a.path} path={a.path} element={<Page><Answer /></Page>} />
         ))}

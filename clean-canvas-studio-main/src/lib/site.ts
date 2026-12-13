@@ -24,6 +24,7 @@ export const SOCIAL_LINKS = [
   "https://x.com/kienserapio",
   "https://www.tiktok.com/@imjustkien",
   "https://www.instagram.com/serapiokien",
+  "https://www.youtube.com/@kienserapio",
 ];
 
 /** Absolute URL for a route path such as "/" or "/about". */
