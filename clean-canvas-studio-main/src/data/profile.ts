@@ -16,6 +16,7 @@ export const LINKS = {
   x: "https://x.com/kienserapio",
   tiktok: "https://www.tiktok.com/@imjustkien",
   instagram: "https://www.instagram.com/serapiokien",
+  youtube: "https://www.youtube.com/@kienserapio",
   wika: "https://wikaph.com",
 };
 
@@ -24,6 +25,22 @@ export const SOCIALS = [
   { id: "linkedin", label: "LinkedIn", handle: "in/kienserapio", href: LINKS.linkedin },
   { id: "github", label: "GitHub", handle: "@kienserapio", href: LINKS.github },
   { id: "facebook", label: "Facebook", handle: "kienserapio28", href: LINKS.facebook },
+] as const;
+
+/**
+ * The /links page, in order. `name` is the name shown on that profile (checked Dec 13, 2026; emoji left out).
+ * Each address is also the card's QR code, so keep it short.
+ */
+export const LINK_CARDS = [
+  { id: "linkedin", site: "LinkedIn", name: "Kien Serapio", handle: "in/kienserapio", href: LINKS.linkedin },
+  { id: "github", site: "GitHub", name: "Kien Serapio", handle: "@kienserapio", href: LINKS.github },
+  { id: "x", site: "X", name: "Kien", handle: "@kienserapio", href: LINKS.x },
+  { id: "instagram", site: "Instagram", name: "kien", handle: "@serapiokien", href: LINKS.instagram },
+  { id: "tiktok", site: "TikTok", name: "Kien", handle: "@imjustkien", href: LINKS.tiktok },
+  { id: "youtube", site: "YouTube", name: "Kien", handle: "@kienserapio", href: LINKS.youtube },
+  { id: "facebook", site: "Facebook", name: "Kien", handle: "kienserapio28", href: LINKS.facebook },
+  { id: "medium", site: "Medium", name: "Kien Serapio", handle: "@kienserapio", href: LINKS.medium },
+  { id: "wika", site: "Website", name: "Wika PH", handle: "wikaph.com", href: LINKS.wika },
 ] as const;
 
 export const NAME = "Kien Serapio";

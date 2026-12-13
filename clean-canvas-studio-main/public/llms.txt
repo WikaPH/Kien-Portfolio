@@ -10,6 +10,7 @@
 - X: https://x.com/kienserapio
 - TikTok: https://www.tiktok.com/@imjustkien
 - Instagram: https://www.instagram.com/serapiokien
+- YouTube: https://www.youtube.com/@kienserapio
 - Email: kienleriss28@gmail.com
 - Resume (PDF): https://www.kienserapio.com/Kien-Serapio-Resume-2026.pdf
 
@@ -99,6 +100,7 @@ Totals from launch (September 1, 2026) to November 30, 2026:
 - [Writing](https://www.kienserapio.com/writing)
 - [Contact](https://www.kienserapio.com/contact)
 - [FAQs](https://www.kienserapio.com/contact#faqs)
+- [Links: every profile, with QR codes](https://www.kienserapio.com/links)
 - [How do I hire an AI engineer in the Philippines?](https://www.kienserapio.com/ai-developer-philippines)
 - [What does an AI chatbot for a small business cost?](https://www.kienserapio.com/ai-chatbot-for-business)
 - [How long does it take to build an app MVP?](https://www.kienserapio.com/mvp-development-philippines)
