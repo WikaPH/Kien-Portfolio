@@ -28,16 +28,17 @@ export const SOCIALS = [
 ] as const;
 
 /**
- * The /links page, in order. `name` is the name shown on that profile (checked Dec 13, 2026; emoji left out).
+ * The /links page, in order: the five places Kien posts come first. X was locked on Dec 24, 2026; Kien wants it listed anyway.
+ * `name` is the name shown on that profile (checked Dec 13, 2026; emoji left out).
  * Each address is also the card's QR code, so keep it short.
  */
 export const LINK_CARDS = [
-  { id: "linkedin", site: "LinkedIn", name: "Kien Serapio", handle: "in/kienserapio", href: LINKS.linkedin },
-  { id: "github", site: "GitHub", name: "Kien Serapio", handle: "@kienserapio", href: LINKS.github },
-  { id: "x", site: "X", name: "Kien", handle: "@kienserapio", href: LINKS.x },
   { id: "instagram", site: "Instagram", name: "kien", handle: "@serapiokien", href: LINKS.instagram },
-  { id: "tiktok", site: "TikTok", name: "Kien", handle: "@imjustkien", href: LINKS.tiktok },
   { id: "youtube", site: "YouTube", name: "Kien", handle: "@kienserapio", href: LINKS.youtube },
+  { id: "tiktok", site: "TikTok", name: "Kien", handle: "@imjustkien", href: LINKS.tiktok },
+  { id: "linkedin", site: "LinkedIn", name: "Kien Serapio", handle: "in/kienserapio", href: LINKS.linkedin },
+  { id: "x", site: "X (Twitter)", name: "Kien", handle: "@kienserapio", href: LINKS.x },
+  { id: "github", site: "GitHub", name: "Kien Serapio", handle: "@kienserapio", href: LINKS.github },
   { id: "facebook", site: "Facebook", name: "Kien", handle: "kienserapio28", href: LINKS.facebook },
   { id: "medium", site: "Medium", name: "Kien Serapio", handle: "@kienserapio", href: LINKS.medium },
   { id: "wika", site: "Website", name: "Wika PH", handle: "wikaph.com", href: LINKS.wika },
@@ -48,6 +49,9 @@ export type Profile = Exclude<LinkCard, { id: "wika" }>;
 
 /** Kien's own accounts. index.html lists the same ones for search engines; seo.test.ts keeps the two in step. */
 export const PROFILES = LINK_CARDS.filter((c): c is Profile => c.id !== "wika");
+
+/** Under "Find me online" on /about, for visitors and crawlers. */
+export const ONLINE = "I go by Kien or Kien Serapio. My content is on Instagram, YouTube, TikTok, LinkedIn and X (Twitter).";
 
 export const NAME = "Kien Serapio";
 export const FULL_NAME = "Kien Leriss R. Serapio";

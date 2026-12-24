@@ -32,7 +32,7 @@ const Card = ({ card }: { card: LinkCard }) => (
   >
     <Logo id={card.id} />
     <span className="min-w-0">
-      <span className="block truncate font-hn text-lg font-medium leading-snug tracking-[-0.02em] text-ink">{card.name}</span>
+      <span className="block font-hn text-lg font-medium leading-snug tracking-[-0.02em] text-ink">{card.name}</span>
       <span className="block text-sm leading-snug text-ink/70 [overflow-wrap:anywhere]">{card.handle}</span>
     </span>
     {/* Solid white with a margin, so phone cameras read it on glass. */}

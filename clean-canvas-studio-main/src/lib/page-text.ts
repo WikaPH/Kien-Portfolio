@@ -4,7 +4,7 @@
  */
 import { answers } from "@/data/answers";
 import { CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
-import { BIONOTE, experiences, LINK_CARDS, PROFILES } from "@/data/profile";
+import { BIONOTE, experiences, LINK_CARDS, ONLINE, PROFILES } from "@/data/profile";
 import { projectBySlug, projects } from "@/data/projects";
 import { ALL_FAQS, OFFERS } from "@/data/services";
 import { COMMUNITY, STORY } from "@/data/story";
@@ -27,7 +27,7 @@ const EXTRA: { [K in keyof typeof PAGES]?: Pick<PageMeta, "ld" | "text"> } = {
     ld: [profilePage("/about", "About Kien Serapio")],
     text: [
       { h: "Who is Kien?", p: [BIONOTE] },
-      { h: "Find me online", p: PROFILES.map((l) => `${l.site}: ${l.handle}`) },
+      { h: "Find me online", p: [ONLINE, ...PROFILES.map((l) => `${l.site}: ${l.handle}`)] },
       { h: "My story", p: STORY },
       { h: "Experience", p: experiences.map((e) => `${e.role}, ${e.company} (${e.date}). ${e.bullets.join(" ")}`) },
       { h: "Community", p: COMMUNITY },

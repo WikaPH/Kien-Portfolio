@@ -7,14 +7,14 @@ import { EMAIL, LINKS } from "@/data/profile";
 
 const ELSEWHERE = [
   ["Email", `mailto:${EMAIL}`],
+  ["Instagram", LINKS.instagram],
+  ["YouTube", LINKS.youtube],
+  ["TikTok", LINKS.tiktok],
   ["LinkedIn", LINKS.linkedin],
+  ["X (Twitter)", LINKS.x],
   ["GitHub", LINKS.github],
   ["Facebook", LINKS.facebook],
   ["Medium", LINKS.medium],
-  ["X", LINKS.x],
-  ["TikTok", LINKS.tiktok],
-  ["Instagram", LINKS.instagram],
-  ["YouTube", LINKS.youtube],
   ["Wika PH", LINKS.wika],
 ] as const;
 

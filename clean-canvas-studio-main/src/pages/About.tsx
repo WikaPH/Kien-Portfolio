@@ -31,7 +31,7 @@ import {
   type Icon,
 } from "@tabler/icons-react";
 import { PROFILE_ICON } from "@/components/kit/profile-icons";
-import { BIONOTE, experiences, PROFILES, SKILLS, type Experience } from "@/data/profile";
+import { BIONOTE, experiences, ONLINE, PROFILES, SKILLS, type Experience } from "@/data/profile";
 import { extras } from "@/data/projects";
 import { COMMUNITY, STORY } from "@/data/story";
 import { PAGES } from "@/lib/page-meta";
@@ -178,7 +178,7 @@ const About = () => {
         <h2 id="online" className="font-hn text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
           Find me online
         </h2>
-        <p className="mt-3 max-w-md text-ink/70">I go by Kien. My handle is @kienserapio, @serapiokien or @imjustkien, depending on the app.</p>
+        <p className="mt-3 max-w-md text-ink/70">{ONLINE}</p>
         <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {PROFILES.map((p, i) => {
             const Mark = PROFILE_ICON[p.id];

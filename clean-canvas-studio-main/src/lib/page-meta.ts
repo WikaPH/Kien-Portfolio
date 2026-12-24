@@ -28,7 +28,7 @@ export const PAGES = {
   home: {
     title: "Kien Serapio | Wika PH Founder & AI Engineer, Philippines",
     description:
-      "Kien Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI engineer and software developer in the Philippines.",
+      "Kien Serapio, or just Kien, is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, AI engineer and software developer in the Philippines.",
     path: "/",
     type: "profile",
   },
@@ -63,8 +63,8 @@ export const PAGES = {
     path: "/writing",
   },
   links: {
-    title: "Kien Serapio’s socials | TikTok, Instagram, LinkedIn, X",
-    description: "Every profile of Kien Serapio, Founder & CEO of Wika PH: TikTok @imjustkien, Instagram @serapiokien, plus LinkedIn, X, YouTube, GitHub, Facebook and Medium.",
+    title: "Kien Serapio socials | Instagram, YouTube, TikTok, LinkedIn",
+    description: "Find Kien Serapio, or just Kien, on Instagram @serapiokien, YouTube @kienserapio, TikTok @imjustkien, LinkedIn and X (Twitter). Every profile in one place.",
     path: "/links",
     type: "profile",
   },

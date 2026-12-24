@@ -24,6 +24,18 @@ describe("who Kien is, for search engines", () => {
     expect(person.alternateName).toContain("Kien");
   });
 
+  it("puts the five places Kien posts first, in the same order everywhere", () => {
+    expect(PROFILES.slice(0, 5).map((p) => p.id)).toEqual(["instagram", "youtube", "tiktok", "linkedin", "x"]);
+    const hrefs = PROFILES.map((p) => p.href);
+    expect(person.sameAs.slice(0, hrefs.length)).toEqual(hrefs);
+    const llms = readFileSync("public/llms.txt", "utf8");
+    for (const text of [template.slice(template.indexOf("<noscript>")), llms]) {
+      const at = hrefs.map((h) => text.indexOf(h));
+      expect(at).not.toContain(-1);
+      expect(at).toEqual([...at].sort((a, b) => a - b));
+    }
+  });
+
   it("marks only the pages about Kien as profile pages, once each", () => {
     const profilePages = (path: string) => ld(routeHtml(template, page(path))).flatMap((o) => o["@graph"] ?? [o]).filter((o) => o["@type"] === "ProfilePage").map((o) => o.url);
     expect(profilePages("/")).toEqual(["https://www.kienserapio.com/"]);
