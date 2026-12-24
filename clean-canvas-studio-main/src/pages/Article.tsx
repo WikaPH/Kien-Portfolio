@@ -72,7 +72,7 @@ const Contents = ({ headings }: { headings: HTMLElement[] }) => {
               e.preventDefault();
               h.scrollIntoView();
             }}
-            className={cn("no-scale -ml-px block border-l py-2 pl-4 text-[13px] leading-snug transition-colors hover:text-ink", active === h.id ? "border-ink font-medium text-ink" : "border-transparent text-ink/55")}
+            className={cn("no-scale -ml-px block border-l py-2 pl-4 text-[13px] leading-snug transition-colors hover:text-ink", active === h.id ? "border-ink font-medium text-ink" : "border-transparent text-ink/65")}
           >
             {h.textContent}
           </a>
@@ -132,7 +132,7 @@ const Article = () => {
       <div className="mx-auto max-w-[720px] px-6 sm:px-10 lg:grid lg:max-w-[1200px] lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-x-16 xl:gap-x-24">
         <aside className="lg:row-span-1">
           <div className="lg:sticky lg:top-28">
-            <Link to={lane.id === "build" ? "/writing" : `/writing?lane=${lane.id}`} data-sfx="navigate" className="no-scale inline-flex min-h-[44px] items-center gap-2 text-sm text-ink/55 hover:text-ink">
+            <Link to={lane.id === "build" ? "/writing" : `/writing?lane=${lane.id}`} data-sfx="navigate" className="no-scale inline-flex min-h-[44px] items-center gap-2 text-sm text-ink/65 hover:text-ink">
               <ArrowLeft /> All writing
             </Link>
             {headings.length > 1 && (
@@ -156,7 +156,7 @@ const Article = () => {
                 <Avatar size="h-11 w-11" />
                 <div>
                   <Link to="/about" className="no-scale text-sm font-medium text-ink">Kien Serapio</Link>
-                  <div className="text-sm text-ink/55">
+                  <div className="text-sm text-ink/65">
                     {formatDate(meta.date)} · {meta.readingMinutes} min read
                   </div>
                 </div>
@@ -168,7 +168,7 @@ const Article = () => {
           {meta.cover && (
             <figure className="mt-8">
               <Img src={meta.cover} alt={meta.coverAlt ?? ""} loading="eager" sizes="(min-width: 1024px) 800px, 92vw" className="w-full rounded-3xl bg-neutral-100" {...{ fetchpriority: "high" }} />
-              {meta.coverCaption && <figcaption className="mt-3 text-sm text-ink/55">{meta.coverCaption}</figcaption>}
+              {meta.coverCaption && <figcaption className="mt-3 text-sm text-ink/65">{meta.coverCaption}</figcaption>}
             </figure>
           )}
 
@@ -183,7 +183,7 @@ const Article = () => {
 
           <div
             ref={setBodyEl}
-            className="prose mt-10 max-w-none font-hn text-[18px] leading-[1.7] text-ink/90 md:text-[19px] prose-headings:font-medium prose-headings:tracking-[-0.025em] prose-headings:text-ink prose-h2:mb-3 prose-h2:mt-12 prose-h2:text-[1.6em] prose-h2:leading-tight prose-h3:mb-2 prose-h3:mt-9 prose-h3:text-[1.25em] prose-p:text-ink/90 prose-a:font-normal prose-a:text-ink prose-a:underline prose-a:decoration-ink/35 prose-a:underline-offset-4 hover:prose-a:decoration-ink prose-strong:font-medium prose-strong:text-ink prose-blockquote:border-l-2 prose-blockquote:border-ink prose-blockquote:font-light prose-blockquote:not-italic prose-blockquote:text-ink/75 prose-li:text-ink/90 prose-hr:border-ink/10"
+            className="prose mt-10 max-w-none break-words font-hn text-[18px] leading-[1.7] text-ink/90 md:text-[19px] prose-headings:font-medium prose-headings:tracking-[-0.025em] prose-headings:text-ink prose-h2:mb-3 prose-h2:mt-12 prose-h2:text-[1.6em] prose-h2:leading-tight prose-h3:mb-2 prose-h3:mt-9 prose-h3:text-[1.25em] prose-p:text-ink/90 prose-a:font-normal prose-a:text-ink prose-a:underline prose-a:decoration-ink/35 prose-a:underline-offset-4 hover:prose-a:decoration-ink prose-strong:font-medium prose-strong:text-ink prose-blockquote:border-l-2 prose-blockquote:border-ink prose-blockquote:font-light prose-blockquote:not-italic prose-blockquote:text-ink/75 prose-li:text-ink/90 prose-hr:border-ink/10"
           >
             {content}
           </div>

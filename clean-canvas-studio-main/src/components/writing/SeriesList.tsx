@@ -14,7 +14,7 @@ export const SeriesList = ({ current, className }: { current?: string; className
         return (
           <li key={slug} className="border-t border-ink/10">
             <Link to={`/writing/${slug}`} aria-current={here ? "page" : undefined} data-sfx="navigate" className="no-scale group flex min-h-[44px] items-start gap-3 py-3">
-              <span className={cn("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs", here ? "border-ink bg-ink text-white" : "border-ink/15 text-ink/60")}>{label}</span>
+              <span className={cn("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs", here ? "border-ink bg-ink text-white" : "border-ink/15 text-ink/65")}>{label}</span>
               <span className={cn("text-sm leading-snug transition-colors group-hover:text-ink", here ? "font-medium text-ink" : "text-ink/70")}>{a.title}</span>
             </Link>
           </li>

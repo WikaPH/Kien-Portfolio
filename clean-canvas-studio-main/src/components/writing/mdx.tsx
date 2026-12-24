@@ -26,7 +26,7 @@ const Figure = ({ src, alt, title }: { src?: string; alt?: string; title?: strin
       >
         <Img src={src} alt={alt ?? ""} sizes="(min-width: 1024px) 800px, 92vw" className="w-full rounded-2xl bg-neutral-100" />
       </button>
-      {title && <figcaption className="mt-3 text-center text-sm text-ink/55">{title}</figcaption>}
+      {title && <figcaption className="mt-3 text-center text-sm text-ink/65">{title}</figcaption>}
       <dialog
         ref={dialog}
         aria-label={alt ?? "Image"}
@@ -59,7 +59,7 @@ const VideoCard = ({ href, children }: { href: string; children?: ReactNode }) =
     </span>
     <span className="min-w-0">
       <span className="block text-base font-medium leading-snug text-ink">{textOf(children).replace(/^Watch on YouTube:\s*/, "")}</span>
-      <span className="mt-1 block text-sm text-ink/55">youtube.com</span>
+      <span className="mt-1 block text-sm text-ink/65">youtube.com</span>
     </span>
   </a>
 );

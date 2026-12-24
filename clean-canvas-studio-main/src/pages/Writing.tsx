@@ -3,11 +3,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import Seo from "@/components/Seo";
 import { Reveal } from "@/components/fx/Reveal";
-import { LaneIcon } from "@/components/writing/LaneIcon";
 import { LaneTabs } from "@/components/writing/LaneTabs";
 import { Photo } from "@/components/kit/Photo";
 import { SeriesList } from "@/components/writing/SeriesList";
-import { articles, formatDate, laneById, SERIES, type ArticleMeta, type LaneId } from "@/data/writing";
+import { articles, formatDate, OPEN_LANES, SERIES, type ArticleMeta, type LaneId } from "@/data/writing";
 import { LINKS } from "@/data/profile";
 import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
@@ -32,7 +31,7 @@ const JSON_LD = {
 };
 
 const Meta = ({ a }: { a: ArticleMeta }) => (
-  <div className="text-xs text-ink/55">
+  <div className="text-xs text-ink/65">
     {formatDate(a.date)} · {a.readingMinutes} min read
   </div>
 );
@@ -42,7 +41,7 @@ const Row = ({ a }: { a: ArticleMeta }) => (
     <Photo src={a.cover} alt={a.coverAlt ?? a.title} ratio="3/2" className="rounded-xl" />
     <div>
       <h3 className="text-lg font-medium leading-snug tracking-[-0.025em] text-ink transition-opacity group-hover:opacity-65 sm:text-2xl">{a.title}</h3>
-      <p className="mt-2 hidden text-[15px] leading-relaxed text-ink/60 sm:line-clamp-2">{a.description}</p>
+      <p className="mt-2 hidden text-[15px] leading-relaxed text-ink/65 sm:line-clamp-2">{a.description}</p>
       <div className="mt-2 sm:mt-3">
         <Meta a={a} />
       </div>
@@ -54,15 +53,6 @@ const LanePosts = ({ lane }: { lane: LaneId }) => {
   const [topic, setTopic] = useState<string | null>(null);
   const posts = articles.filter((a) => a.lane === lane);
   const [lead, ...rest] = posts;
-
-  if (!lead)
-    return (
-      <div className="mt-10 rounded-3xl border border-ink/10 bg-white/75 px-6 py-16 backdrop-blur-md sm:px-10">
-        <LaneIcon lane={lane} className="h-9 w-9 text-ink" />
-        <h2 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-ink">Nothing here yet</h2>
-        <p className="mt-2 max-w-[44ch] text-base font-normal leading-relaxed text-ink/65">{laneById(lane).empty}</p>
-      </div>
-    );
 
   /** Tags used by at least two posts; a one-post filter is just a link. */
   const topics = [...new Set(posts.flatMap((a) => a.tags))].filter((t) => posts.filter((a) => a.tags.includes(t)).length > 1);
@@ -121,16 +111,17 @@ const LanePosts = ({ lane }: { lane: LaneId }) => {
 
 const Writing = () => {
   const [params, setParams] = useSearchParams();
-  const lane = laneById(params.get("lane"));
+  const lane = OPEN_LANES.find((l) => l.id === params.get("lane")) ?? OPEN_LANES[0];
+  const tabbed = OPEN_LANES.length > 1;
 
   return (
     <main className="relative z-10 mx-auto max-w-[1200px] px-6 pb-40 pt-28 sm:px-10 md:pt-36">
       <Seo {...PAGES.writing} jsonLd={JSON_LD} />
 
-      <LaneTabs value={lane.id} onChange={(id) => setParams(id === "build" ? {} : { lane: id }, { replace: true })} />
+      {tabbed && <LaneTabs value={lane.id} onChange={(id) => setParams(id === "build" ? {} : { lane: id }, { replace: true })} />}
 
-      <div key={lane.id} id="lane-panel" role="tabpanel" aria-labelledby={`lane-tab-${lane.id}`} className="animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
-        <header className="mt-10 flex min-h-[124px] flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-8">
+      <div key={lane.id} id="lane-panel" {...(tabbed ? { role: "tabpanel", "aria-labelledby": `lane-tab-${lane.id}` } : {})} className="animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
+        <header className={cn("flex min-h-[124px] flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-8", tabbed && "mt-10")}>
           <div>
             <h1 className="font-hn text-4xl font-medium leading-none tracking-[-0.045em] text-ink sm:text-6xl">{lane.name}</h1>
             <p className="mt-3 max-w-[52ch] text-base font-normal leading-relaxed text-ink/65">{lane.description}</p>
