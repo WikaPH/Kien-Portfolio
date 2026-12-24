@@ -4,15 +4,37 @@
  */
 import { answers } from "@/data/answers";
 import { CLIENT_WORK, RESULTS, TEAMS } from "@/data/clients";
-import { LINK_CARDS } from "@/data/profile";
+import { BIONOTE, experiences, LINK_CARDS, ONLINE, PROFILES } from "@/data/profile";
 import { projectBySlug, projects } from "@/data/projects";
 import { ALL_FAQS, OFFERS } from "@/data/services";
+import { COMMUNITY, STORY } from "@/data/story";
 import { articles } from "@/data/writing";
 import { answerMeta, articleMeta, PAGES, projectMeta, type PageMeta } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 
+/** A page about Kien himself; the Person it points to is in index.html, so every route carries it. */
+const profilePage = (path: string, name: string) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}${path}#webpage`,
+  url: `${SITE_URL}${path}`,
+  name,
+  mainEntity: { "@id": PERSON_ID },
+});
+
 const EXTRA: { [K in keyof typeof PAGES]?: Pick<PageMeta, "ld" | "text"> } = {
+  about: {
+    ld: [profilePage("/about", "About Kien Serapio")],
+    text: [
+      { h: "Who is Kien?", p: [BIONOTE] },
+      { h: "Find me online", p: [ONLINE, ...PROFILES.map((l) => `${l.site}: ${l.handle}`)] },
+      { h: "My story", p: STORY },
+      { h: "Experience", p: experiences.map((e) => `${e.role}, ${e.company} (${e.date}). ${e.bullets.join(" ")}`) },
+      { h: "Community", p: COMMUNITY },
+    ],
+  },
   links: {
+    ld: [profilePage("/links", "Kien Serapio’s social profiles")],
     text: [{ h: "Links", p: LINK_CARDS.map((l) => `${l.site}: ${l.name}, ${l.handle} (${l.href})`) }],
   },
   contact: {

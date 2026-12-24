@@ -7,14 +7,14 @@ import { EMAIL, LINKS } from "@/data/profile";
 
 const ELSEWHERE = [
   ["Email", `mailto:${EMAIL}`],
+  ["Instagram", LINKS.instagram],
+  ["YouTube", LINKS.youtube],
+  ["TikTok", LINKS.tiktok],
   ["LinkedIn", LINKS.linkedin],
+  ["X (Twitter)", LINKS.x],
   ["GitHub", LINKS.github],
   ["Facebook", LINKS.facebook],
   ["Medium", LINKS.medium],
-  ["X", LINKS.x],
-  ["TikTok", LINKS.tiktok],
-  ["Instagram", LINKS.instagram],
-  ["YouTube", LINKS.youtube],
   ["Wika PH", LINKS.wika],
 ] as const;
 
@@ -25,7 +25,7 @@ const PAGES = [
   ["Events & speaking", "/events"],
   ["Awards", "/awards"],
   ["Writing", "/writing"],
-  ["Links", "/links"],
+  ["Social links", "/links"],
 ] as const;
 
 const Contact = () => {
@@ -52,7 +52,7 @@ const Contact = () => {
             <ul className="space-y-1.5">
               {ELSEWHERE.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel="noreferrer" data-sfx="tap" className="group inline-flex items-center gap-1 transition-opacity duration-300 hover-dim">
+                  <a href={href} target="_blank" rel={href === LINKS.wika ? "noreferrer" : "me noreferrer"} data-sfx="tap" className="group inline-flex items-center gap-1 transition-opacity duration-300 hover-dim">
                     {label}
                     <ArrowUpRightIcon size={14} className="opacity-50" />
                   </a>

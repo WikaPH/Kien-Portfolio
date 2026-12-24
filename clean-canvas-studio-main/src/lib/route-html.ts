@@ -38,6 +38,13 @@ const body = (html: string, title: string, description: string, text: PageMeta["
 /** The hero portrait is only on the home page, so no other page should fetch it early. */
 const dropHeroPreload = (html: string) => swap(html, /\s*<!-- The hero portrait[^>]*-->\s*<link rel="preload" as="image"[^>]*>/, "");
 
+/** The template's structured data describes the home page too. Other routes keep the person and the site, and drop that page. */
+const dropHomePage = (html: string) => {
+  const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
+  const data = JSON.parse(html.match(block)?.[1] ?? "{}");
+  return swap(html, block, ldTag({ ...data, "@graph": data["@graph"].filter((n: { "@type": string }) => n["@type"] !== "ProfilePage") }));
+};
+
 /** index.html with this route's own head tags. */
 export const routeHtml = (template: string, p: PageMeta) => {
   const url = absoluteUrl(p.path);
@@ -58,7 +65,7 @@ export const routeHtml = (template: string, p: PageMeta) => {
   h = meta(h, "name", "twitter:image:alt", alt);
   // The template states the size of the default share image only.
   if (image !== DEFAULT_OG_IMAGE) h = h.replace(/\s*<meta property="og:image:(?:width|height)" content="[^"]*"\s*\/?>/g, "");
-  if (p.path !== "/") h = dropHeroPreload(h);
+  if (p.path !== "/") h = dropHomePage(dropHeroPreload(h));
   const ld = [...(p.ld ?? []), ...(p.path === "/" ? [] : [crumbs(p)])];
   if (ld.length) h = swap(h, /<\/head>/, `${ld.map(ldTag).join("\n    ")}\n  </head>`);
   return body(h, p.title, p.description, p.text);

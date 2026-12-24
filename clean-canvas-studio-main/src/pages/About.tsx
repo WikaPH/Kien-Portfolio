@@ -30,32 +30,11 @@ import {
   IconTerminal2,
   type Icon,
 } from "@tabler/icons-react";
-import { BIONOTE, experiences, FULL_NAME, SKILLS, type Experience } from "@/data/profile";
+import { PROFILE_ICON } from "@/components/kit/profile-icons";
+import { BIONOTE, experiences, ONLINE, PROFILES, SKILLS, type Experience } from "@/data/profile";
 import { extras } from "@/data/projects";
+import { COMMUNITY, STORY } from "@/data/story";
 import { PAGES } from "@/lib/page-meta";
-import { PERSON_ID, SITE_URL } from "@/lib/site";
-
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "@id": `${SITE_URL}/about#webpage`,
-  url: `${SITE_URL}/about`,
-  name: "About Kien Serapio",
-  mainEntity: { "@id": PERSON_ID },
-};
-
-const STORY = [
-  "I started in design: brand assets and social cards for small brands and for Globe, then booking flows and websites for bus lines serving more than 5,000 commuters a month.",
-  "Design pulled me into code. At DEVCON Philippines I built the design system and features for DEVCON+, the hub for its 11 chapters. At NMBLR AI Foundry I tested and evaluated Forge and built agent tooling that runs across Claude Code, Cursor and OpenCode.",
-  "In 2026 I founded Wika PH to teach the languages of the Philippines. In its first three months it reached more than 3,900 learners, and half of the newest ones live outside the country. Dialecto, an offline tutor that speaks six Philippine languages, grew out of the same mission.",
-  "I also lead engineering on systems that replace paper with software: ATLAS for Equilife Medical, and web and mobile products for teams in Australia and beyond.",
-  "I do this work professionally: I’m registered with the Philippine Bureau of Internal Revenue as a software developer, and most of my talks are about how to build with AI.",
-];
-
-const COMMUNITY = [
-  "GDGoC TUP Manila: President & Chapter Organizer (2025–26), Co-Lead (2026–27)",
-  "DEVCON Manila: Vice President of Technology",
-];
 
 /** An icon per skill; brand marks where one exists. Unknown skills fall back to a neutral glyph. */
 const SKILL_ICON: Record<string, Icon> = {
@@ -159,7 +138,7 @@ const About = () => {
 
   return (
     <main className="relative z-10 pb-40 pt-32 sm:pt-40">
-      <Seo {...PAGES.about} jsonLd={JSON_LD} />
+      <Seo {...PAGES.about} />
 
       {/* Hero */}
       <section className="mx-auto grid max-w-7xl items-end gap-12 px-6 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -179,7 +158,7 @@ const About = () => {
 
         <div>
           <Reveal y={12} className="eyebrow">
-            About
+            Who is Kien?
           </Reveal>
           <SplitWords as="h1" immediate text="Kien Serapio" className="mt-4 font-hn text-6xl font-medium leading-[0.95] tracking-[-0.045em] text-ink sm:text-8xl" />
           <Reveal delay={0.15} className="mt-4 text-lg text-ink/55 sm:text-xl">
@@ -191,10 +170,38 @@ const About = () => {
           <Reveal delay={0.25} className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
             {BIONOTE}
           </Reveal>
-          <Reveal delay={0.3} className="mt-3 text-sm text-ink/40">
-            {FULL_NAME}
-          </Reveal>
         </div>
+      </section>
+
+      {/* Profiles */}
+      <section aria-labelledby="online" className="mx-auto mt-24 max-w-7xl px-6 sm:px-10">
+        <h2 id="online" className="font-hn text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+          Find me online
+        </h2>
+        <p className="mt-3 max-w-md text-ink/70">{ONLINE}</p>
+        <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {PROFILES.map((p, i) => {
+            const Mark = PROFILE_ICON[p.id];
+            return (
+              <Reveal as="li" key={p.id} y={20} delay={(i % 4) * 0.05}>
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="me noreferrer"
+                  data-sfx="tap"
+                  aria-label={`${p.site}: ${p.handle} (opens in a new tab)`}
+                  className="link-card no-scale liquid-glass flex h-full flex-col items-start gap-2 rounded-2xl p-4 outline-none focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:gap-3"
+                >
+                  <Mark size={24} weight="fill" className="shrink-0 text-ink" aria-hidden />
+                  <span className="min-w-0">
+                    <span className="block font-medium leading-snug text-ink">{p.site}</span>
+                    <span className="block text-sm leading-snug text-ink/70 [overflow-wrap:anywhere]">{p.handle}</span>
+                  </span>
+                </a>
+              </Reveal>
+            );
+          })}
+        </ul>
       </section>
 
       {/* Story */}

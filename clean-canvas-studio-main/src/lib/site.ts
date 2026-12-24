@@ -16,17 +16,6 @@ export const OG_IMAGE_ALT =
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 
-export const SOCIAL_LINKS = [
-  "https://www.linkedin.com/in/kienserapio",
-  "https://github.com/kienserapio",
-  "https://www.facebook.com/kienserapio28",
-  "https://medium.com/@kienserapio",
-  "https://x.com/kienserapio",
-  "https://www.tiktok.com/@imjustkien",
-  "https://www.instagram.com/serapiokien",
-  "https://www.youtube.com/@kienserapio",
-];
-
 /** Absolute URL for a route path such as "/" or "/about". */
 export const absoluteUrl = (path: string) =>
   path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;

@@ -1,19 +1,9 @@
-import {
-  FacebookLogoIcon,
-  GithubLogoIcon,
-  InstagramLogoIcon,
-  LinkedinLogoIcon,
-  MediumLogoIcon,
-  TiktokLogoIcon,
-  XLogoIcon,
-  YoutubeLogoIcon,
-  type Icon,
-} from "@phosphor-icons/react";
 import { QRCodeSVG } from "qrcode.react";
 import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import { Reveal } from "@/components/fx/Reveal";
 import Crumbs from "@/components/kit/Crumbs";
+import { PROFILE_ICON } from "@/components/kit/profile-icons";
 import SectionHead from "@/components/kit/SectionHead";
 import { LINK_CARDS, NAME } from "@/data/profile";
 import { PAGES } from "@/lib/page-meta";
@@ -21,20 +11,9 @@ import { PAGES } from "@/lib/page-meta";
 type LinkCard = (typeof LINK_CARDS)[number];
 
 /** Wika PH uses its own logo file. */
-const ICON: Record<Exclude<LinkCard["id"], "wika">, Icon> = {
-  linkedin: LinkedinLogoIcon,
-  github: GithubLogoIcon,
-  x: XLogoIcon,
-  instagram: InstagramLogoIcon,
-  tiktok: TiktokLogoIcon,
-  youtube: YoutubeLogoIcon,
-  facebook: FacebookLogoIcon,
-  medium: MediumLogoIcon,
-};
-
 const Logo = ({ id }: { id: LinkCard["id"] }) => {
   if (id === "wika") return <Img src="/logos/icon.png" alt="" loading="eager" sizes="48px" width={48} height={48} className="h-12 w-12 rounded-xl object-cover" />;
-  const Mark = ICON[id];
+  const Mark = PROFILE_ICON[id];
   return (
     <span className="grid h-12 w-12 place-items-center rounded-xl bg-ink text-white">
       <Mark size={26} weight="fill" aria-hidden />
@@ -46,14 +25,14 @@ const Card = ({ card }: { card: LinkCard }) => (
   <a
     href={card.href}
     target="_blank"
-    rel="noreferrer"
+    rel={card.id === "wika" ? "noreferrer" : "me noreferrer"}
     data-sfx="tap"
     aria-label={`${card.site}: ${card.name}, ${card.handle} (opens in a new tab)`}
     className="link-card no-scale liquid-glass grid h-full grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-4 rounded-[1.5rem] p-4 outline-none focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-2"
   >
     <Logo id={card.id} />
     <span className="min-w-0">
-      <span className="block truncate font-hn text-lg font-medium leading-snug tracking-[-0.02em] text-ink">{card.name}</span>
+      <span className="block font-hn text-lg font-medium leading-snug tracking-[-0.02em] text-ink">{card.name}</span>
       <span className="block text-sm leading-snug text-ink/70 [overflow-wrap:anywhere]">{card.handle}</span>
     </span>
     {/* Solid white with a margin, so phone cameras read it on glass. */}

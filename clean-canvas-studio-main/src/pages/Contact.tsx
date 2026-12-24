@@ -102,7 +102,7 @@ const ContactPage = () => {
             <a href={`mailto:${EMAIL}`} data-sfx="tap" className={CONTACT_LINK}>
               <EnvelopeSimpleIcon size={20} aria-hidden /> {EMAIL}
             </a>
-            <a href={LINKS.linkedin} target="_blank" rel="noreferrer" data-sfx="tap" className={CONTACT_LINK}>
+            <a href={LINKS.linkedin} target="_blank" rel="me noreferrer" data-sfx="tap" className={CONTACT_LINK}>
               <LinkedinLogoIcon size={20} aria-hidden /> LinkedIn
             </a>
             {BOOKING_URL && (

@@ -127,7 +127,7 @@ const Writing = () => {
             <p className="mt-3 max-w-[52ch] text-base font-normal leading-relaxed text-ink/65">{lane.description}</p>
           </div>
           {lane.id === "build" && (
-            <a href={LINKS.medium} target="_blank" rel="noreferrer" data-sfx="tap" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/15 bg-white px-5 text-sm font-medium text-ink">
+            <a href={LINKS.medium} target="_blank" rel="me noreferrer" data-sfx="tap" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/15 bg-white px-5 text-sm font-medium text-ink">
               Also on Medium <ArrowUpRight />
             </a>
           )}
