@@ -53,12 +53,28 @@ const Page = ({ children, bare = false }: { children: React.ReactNode; bare?: bo
   );
 };
 
+const isArticle = (path: string) => /^\/writing\/[^/]+\/?$/.test(path);
+
+/** Background and cursor effects, switched off on article pages so long reads stay light. */
+const Effects = ({ part }: { part: "dots" | "cursor" }) => {
+  if (isArticle(useLocation().pathname)) return null;
+  return part === "dots" ? (
+    <DotField />
+  ) : (
+    <Suspense fallback={null}>
+      <Cursor />
+    </Suspense>
+  );
+};
+
 const AppRoutes = () => {
   const location = useLocation();
   useScrollToHash();
+  const reading = isArticle(location.pathname);
 
-  // Smooth scrolling for the whole site
+  // Smooth scrolling everywhere except article pages: reading uses the browser's own scroll
   useEffect(() => {
+    if (reading) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
@@ -67,7 +83,7 @@ const AppRoutes = () => {
       lenis.destroy();
       setLenis(null);
     };
-  }, []);
+  }, [reading]);
 
   // `initial` stays on: with initial={false}, motion skips the entrance of
   // everything inside the first page, so slide-ins never played on first load.
@@ -107,15 +123,13 @@ const App = () => {
 
   return (
     <BrowserRouter>
-          <DotField />
+          <Effects part="dots" />
           <ScrollProgress />
           <Island />
           <AppRoutes />
           <Dock />
           <CvModal />
-          <Suspense fallback={null}>
-            <Cursor />
-          </Suspense>
+          <Effects part="cursor" />
     </BrowserRouter>
   );
 };
