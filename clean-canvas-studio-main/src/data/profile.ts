@@ -43,6 +43,12 @@ export const LINK_CARDS = [
   { id: "wika", site: "Website", name: "Wika PH", handle: "wikaph.com", href: LINKS.wika },
 ] as const;
 
+type LinkCard = (typeof LINK_CARDS)[number];
+export type Profile = Exclude<LinkCard, { id: "wika" }>;
+
+/** Kien's own accounts. index.html lists the same ones for search engines; seo.test.ts keeps the two in step. */
+export const PROFILES = LINK_CARDS.filter((c): c is Profile => c.id !== "wika");
+
 export const NAME = "Kien Serapio";
 export const FULL_NAME = "Kien Leriss R. Serapio";
 

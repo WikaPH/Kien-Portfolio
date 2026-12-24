@@ -196,7 +196,7 @@ export const Island = () => {
                   <a
                     href={s.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     aria-label={`${s.label}: ${s.handle}`}
                     onPointerEnter={(e) => e.pointerType === "mouse" && setPeek(s.id)}
                     onFocus={() => setPeek(s.id)}

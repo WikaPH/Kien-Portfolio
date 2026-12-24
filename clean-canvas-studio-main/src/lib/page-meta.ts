@@ -26,16 +26,16 @@ const clip = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, ma
 
 export const PAGES = {
   home: {
-    title: "Kien Serapio | Wika PH Founder & AI Engineer in the Philippines",
+    title: "Kien Serapio | Wika PH Founder & AI Engineer, Philippines",
     description:
-      "Kien Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI engineer and software developer in the Philippines who builds AI products and custom software.",
+      "Kien Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI engineer and software developer in the Philippines.",
     path: "/",
     type: "profile",
   },
   about: {
-    title: "About — Kien Serapio",
+    title: "Who is Kien? | Kien Serapio, Founder & CEO of Wika PH",
     description:
-      "Kien Leriss R. Serapio is the Founder & CEO of Wika PH, a PH100 Brightest Minds Under 30 honoree, and an AI Engineer & Software Developer from Quezon City, Philippines.",
+      "Kien is Kien Leriss R. Serapio, Founder & CEO of Wika PH, AI engineer and software developer from Quezon City, Philippines. Read his story and find him online.",
     path: "/about",
     type: "profile",
   },
@@ -63,9 +63,10 @@ export const PAGES = {
     path: "/writing",
   },
   links: {
-    title: "Links | Kien Serapio",
-    description: "Every place to find Kien Serapio, Founder & CEO of Wika PH: LinkedIn, GitHub, X, Instagram, TikTok, YouTube, Facebook, Medium and wikaph.com. Tap a card or scan its QR code.",
+    title: "Kien Serapio’s socials | TikTok, Instagram, LinkedIn, X",
+    description: "Every profile of Kien Serapio, Founder & CEO of Wika PH: TikTok @imjustkien, Instagram @serapiokien, plus LinkedIn, X, YouTube, GitHub, Facebook and Medium.",
     path: "/links",
+    type: "profile",
   },
   contact: {
     title: "Contact Kien Serapio | AI engineer in the Philippines",
