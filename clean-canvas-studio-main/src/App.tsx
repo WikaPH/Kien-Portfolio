@@ -11,7 +11,7 @@ import { ScrollProgress } from "@/components/fx/ScrollProgress";
 import Island from "@/components/Island";
 import Dock from "@/components/Dock";
 import CvModal from "@/components/CvModal";
-import { answers } from "@/data/answers";
+import { ANSWER_PATHS } from "@/data/answer-paths";
 import Home from "./pages/Home.tsx";
 
 // Everything but the home page is split out so the first paint stays small.
@@ -53,12 +53,28 @@ const Page = ({ children, bare = false }: { children: React.ReactNode; bare?: bo
   );
 };
 
+const isArticle = (path: string) => /^\/writing\/[^/]+\/?$/.test(path);
+
+/** Background and cursor effects, switched off on article pages so long reads stay light. */
+const Effects = ({ part }: { part: "dots" | "cursor" }) => {
+  if (isArticle(useLocation().pathname)) return null;
+  return part === "dots" ? (
+    <DotField />
+  ) : (
+    <Suspense fallback={null}>
+      <Cursor />
+    </Suspense>
+  );
+};
+
 const AppRoutes = () => {
   const location = useLocation();
   useScrollToHash();
+  const reading = isArticle(location.pathname);
 
-  // Smooth scrolling for the whole site
+  // Smooth scrolling everywhere except article pages: reading uses the browser's own scroll
   useEffect(() => {
+    if (reading) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
@@ -67,7 +83,7 @@ const AppRoutes = () => {
       lenis.destroy();
       setLenis(null);
     };
-  }, []);
+  }, [reading]);
 
   // `initial` stays on: with initial={false}, motion skips the entrance of
   // everything inside the first page, so slide-ins never played on first load.
@@ -84,8 +100,8 @@ const AppRoutes = () => {
         <Route path="/writing/:slug" element={<Page><Article /></Page>} />
         <Route path="/contact" element={<Page bare><ContactPage /></Page>} />
         <Route path="/links" element={<Page><Links /></Page>} />
-        {answers.map((a) => (
-          <Route key={a.path} path={a.path} element={<Page><Answer /></Page>} />
+        {ANSWER_PATHS.map((path) => (
+          <Route key={path} path={path} element={<Page><Answer /></Page>} />
         ))}
         {/* old URLs */}
         <Route path="/work-with-me" element={<Navigate to="/contact" replace />} />
@@ -107,15 +123,13 @@ const App = () => {
 
   return (
     <BrowserRouter>
-          <DotField />
+          <Effects part="dots" />
           <ScrollProgress />
           <Island />
           <AppRoutes />
           <Dock />
           <CvModal />
-          <Suspense fallback={null}>
-            <Cursor />
-          </Suspense>
+          <Effects part="cursor" />
     </BrowserRouter>
   );
 };

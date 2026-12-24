@@ -10,9 +10,9 @@ export const ArticleCard = ({ a, className, large = false }: { a: ArticleMeta; c
     data-sfx-hover="hoverImage"
     className={cn("no-scale group flex flex-col gap-5", className)}
   >
-    <Photo src={a.cover} alt={a.coverAlt ?? a.title} ratio={large ? "16/9" : "3/2"} className="rounded-3xl" />
+    <Photo src={a.cover} alt={a.coverAlt ?? a.title} ratio={large ? "16/9" : "3/2"} sizes={large ? "(min-width: 1024px) 60vw, 92vw" : "(min-width: 768px) 420px, 92vw"} className="rounded-3xl" />
     <div>
-      <div className="text-xs text-ink/50">
+      <div className="text-xs text-ink/65">
         {formatDate(a.date)} · {a.readingMinutes} min read
       </div>
       <h3
@@ -23,7 +23,7 @@ export const ArticleCard = ({ a, className, large = false }: { a: ArticleMeta; c
       >
         {a.title}
       </h3>
-      <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ink/60">{a.description}</p>
+      <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ink/65">{a.description}</p>
     </div>
   </Link>
 );
